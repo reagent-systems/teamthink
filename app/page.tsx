@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -102,6 +103,13 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Link
+          href="/download"
+          className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-2xl border border-border bg-surface px-6 text-base font-medium text-ink transition-colors hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+        >
+          Download for Mac or Windows
+        </Link>
 
         <PoolList />
 
