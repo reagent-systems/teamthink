@@ -160,10 +160,6 @@ func provide(ctx context.Context, dir string, args []string) error {
 	if err := engine.requireMain(ctx); err != nil {
 		return err
 	}
-	share, err := engine.share(ctx, *address)
-	if err != nil {
-		return err
-	}
 	if *label == "" {
 		*label, _ = os.Hostname()
 	}
@@ -178,6 +174,11 @@ func provide(ctx context.Context, dir string, args []string) error {
 	}
 	router := newRouter(base)
 	if err := router.signIn(ctx, *user, password); err != nil {
+		return err
+	}
+	// Share only after signing in, so a wrong password leaves the pool private.
+	share, err := engine.share(ctx, *address)
+	if err != nil {
 		return err
 	}
 	link := &link{engine: engine, router: router, label: *label, baseURL: share.url, secret: share.key}
