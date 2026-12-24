@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     "desktop/**",
     "scripts/**",
     "integrations/**",
+    // Team Think V2 is its own project (Go programs and their web pages).
+    "teamthink-v2/**",
   ]),
 ]);
 
