@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-force-exit test/*.test.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250115.0",

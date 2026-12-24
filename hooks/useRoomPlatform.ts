@@ -32,14 +32,14 @@ export function useRoomPlatform(
     let stopSync: (() => void) | undefined;
     void (async () => {
       try {
-        const user = await ensureAuth();
+        await ensureAuth();
         const joined = await joinRoom(roomId, {
           compute: legacyRole === "compute" || legacyRole === "owner",
         });
         setMembershipRole(joined.role as MembershipRole);
         setCanCompute(joined.compute);
         if (joined.role === "owner") {
-          await triggerRoomCreated(roomId, user.id);
+          await triggerRoomCreated(roomId);
         }
         const m = await fetchRoomMembers(roomId);
         setMembers(m);

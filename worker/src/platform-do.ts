@@ -13,9 +13,12 @@ import {
   type OrgRecord,
   type QuotaUsage,
   type RemoteConfigPayload,
+  type RoomMember,
   authSecret,
   hashApiKey,
+  isAdmin,
   newId,
+  parseBearer,
   signToken,
   verifyToken,
 } from "./platform";
@@ -23,6 +26,7 @@ import {
 export interface PlatformEnv {
   PLATFORM: DurableObjectNamespace;
   AUTH_SECRET?: string;
+  ADMIN_TOKEN?: string;
 }
 
 const USER_PREFIX = "user:";
@@ -37,6 +41,14 @@ const QUOTA_PREFIX = "quota:";
 const ARTIFACT_PREFIX = "artifact:";
 const WEBHOOK_PREFIX = "webhook:";
 const CONFIG_KEY = "remoteConfig";
+
+const ROOM_RE = /^[A-Za-z0-9_-]{1,64}$/;
+
+const ADMIN_ACTOR = "admin";
+
+function refuse(status: number, error: string): Response {
+  return Response.json({ error }, { status });
+}
 
 export interface PlatformAttach {
   kind: "platform";
@@ -56,14 +68,14 @@ export class PlatformDO {
     if (path === "/auth/anonymous" && request.method === "POST") {
       return this.authAnonymous(request);
     }
-    if (path === "/auth/magic-link" && request.method === "POST") {
-      return this.authMagicLink(request);
-    }
-    if (path === "/auth/oauth" && request.method === "POST") {
-      return this.authOAuth(request);
-    }
-    if (path === "/auth/upgrade" && request.method === "POST") {
-      return this.authUpgrade(request);
+    if (
+      ["/auth/magic-link", "/auth/oauth", "/auth/sso", "/auth/upgrade"].includes(path) &&
+      request.method === "POST"
+    ) {
+      // These need a check that the email address belongs to the caller: a
+      // mailed link, or a code or token verified with the provider. Until that
+      // exists they stay off, because an email alone proves nothing.
+      return refuse(501, "This sign-in method isn't available. Continue as a guest.");
     }
     if (path === "/auth/me" && request.method === "GET") {
       return this.authMe(request);
@@ -74,20 +86,23 @@ export class PlatformDO {
     if (path === "/config" && request.method === "PUT") {
       return this.putConfig(request);
     }
-    if (path.startsWith("/rooms/") && path.endsWith("/state")) {
-      const roomId = path.split("/")[2] ?? "";
-      if (request.method === "GET") return this.getRoomState(roomId);
-      if (request.method === "PUT") return this.putRoomState(roomId, request);
+    if (path.startsWith("/internal/presence/") && request.method === "PUT") {
+      return this.putPresence(path.split("/")[3] ?? "", request);
     }
-    if (path.startsWith("/rooms/") && path.endsWith("/presence")) {
-      const roomId = path.split("/")[2] ?? "";
-      if (request.method === "GET") return this.getPresence(roomId);
-      if (request.method === "PUT") return this.putPresence(roomId, request);
-    }
-    if (path.startsWith("/rooms/") && path.endsWith("/members")) {
-      const roomId = path.split("/")[2] ?? "";
-      if (request.method === "GET") return this.listMembers(roomId);
-      if (request.method === "POST") return this.joinRoom(roomId, request);
+    if (path.startsWith("/rooms/")) {
+      const [, , roomId = "", resource] = path.split("/");
+      if (!ROOM_RE.test(roomId)) return refuse(400, "invalid room");
+      if (resource === "state") {
+        if (request.method === "GET") return this.getRoomState(roomId, request);
+        if (request.method === "PUT") return this.putRoomState(roomId, request);
+      }
+      if (resource === "presence" && request.method === "GET") {
+        return this.getPresence(roomId, request);
+      }
+      if (resource === "members") {
+        if (request.method === "GET") return this.listMembers(roomId, request);
+        if (request.method === "POST") return this.joinRoom(roomId, request);
+      }
     }
     if (path === "/api-keys" && request.method === "GET") {
       return this.listApiKeys(request);
@@ -140,9 +155,6 @@ export class PlatformDO {
     if (path === "/webhooks/dispatch" && request.method === "POST") {
       return this.dispatchWebhooks(request);
     }
-    if (path === "/auth/sso" && request.method === "POST") {
-      return this.authSso(request);
-    }
     if (path === "/scim/users" && request.method === "GET") {
       return this.scimListUsers(request);
     }
@@ -156,18 +168,37 @@ export class PlatformDO {
     return new Response("not found", { status: 404 });
   }
 
-  private secret(): string {
-    return authSecret(this.env);
+  private async requireUser(req: Request): Promise<AuthUser | Response> {
+    const secret = authSecret(this.env);
+    if (!secret) return this.signInOff();
+    const token = parseBearer(req);
+    if (!token) return refuse(401, "sign in first");
+    const verified = await verifyToken(token, secret);
+    if (!verified) return refuse(401, "sign in again");
+    const user = await this.state.storage.get<AuthUser>(USER_PREFIX + verified.userId);
+    if (!user) return refuse(404, "user not found");
+    return user;
   }
 
-  private async requireUser(req: Request): Promise<AuthUser | Response> {
-    const token = (await import("./platform")).parseBearer(req);
-    if (!token) return new Response("unauthorized", { status: 401 });
-    const verified = await verifyToken(token, this.secret());
-    if (!verified) return new Response("invalid token", { status: 401 });
-    const user = await this.state.storage.get<AuthUser>(USER_PREFIX + verified.userId);
-    if (!user) return new Response("user not found", { status: 404 });
-    return user;
+  private signInOff(): Response {
+    return refuse(503, "Sign-in is off: this server has no AUTH_SECRET of 32 or more characters.");
+  }
+
+  private async requireAdmin(req: Request): Promise<Response | null> {
+    return (await isAdmin(req, this.env)) ? null : refuse(403, "administrator only");
+  }
+
+  /** The caller and their membership, or a refusal when they aren't in the room. */
+  private async requireMember(
+    roomId: string,
+    req: Request,
+  ): Promise<{ user: AuthUser; member: RoomMember } | Response> {
+    const user = await this.requireUser(req);
+    if (user instanceof Response) return user;
+    const member = await this.state.storage.get<RoomMember>(
+      MEMBER_PREFIX + roomId + ":" + user.id,
+    );
+    return member ? { user, member } : refuse(403, "join the room first");
   }
 
   private async audit(actorId: string, action: string, target: string, meta?: Record<string, unknown>): Promise<void> {
@@ -196,6 +227,8 @@ export class PlatformDO {
   }
 
   private async authAnonymous(request: Request): Promise<Response> {
+    const secret = authSecret(this.env);
+    if (!secret) return this.signInOff();
     const body = (await request.json().catch(() => ({}))) as { displayName?: string };
     const user: AuthUser = {
       id: newId("usr"),
@@ -205,89 +238,15 @@ export class PlatformDO {
       createdAt: Date.now(),
     };
     await this.state.storage.put(USER_PREFIX + user.id, user);
-    const token = await signToken(user.id, this.secret());
+    const token = await signToken(user.id, secret);
     await this.audit(user.id, "auth.anonymous", user.id);
     return Response.json({ token, user });
-  }
-
-  private async authMagicLink(request: Request): Promise<Response> {
-    const body = (await request.json()) as { email?: string };
-    const email = body.email?.trim().toLowerCase();
-    if (!email?.includes("@")) {
-      return new Response(JSON.stringify({ error: "valid email required" }), { status: 400 });
-    }
-    const existing = await this.findUserByEmail(email);
-    const user: AuthUser = existing ?? {
-      id: newId("usr"),
-      email,
-      displayName: email.split("@")[0] ?? "User",
-      provider: "magic",
-      createdAt: Date.now(),
-    };
-    if (!existing) {
-      await this.state.storage.put(USER_PREFIX + user.id, user);
-    }
-    const token = await signToken(user.id, this.secret());
-    await this.audit(user.id, "auth.magic_link", user.id, { email });
-    return Response.json({ token, user, magicLinkSent: true });
-  }
-
-  private async authOAuth(request: Request): Promise<Response> {
-    const body = (await request.json()) as {
-      provider?: "google" | "github";
-      code?: string;
-      email?: string;
-      displayName?: string;
-    };
-    if (!body.provider || !body.code) {
-      return new Response(JSON.stringify({ error: "provider and code required" }), { status: 400 });
-    }
-    const email =
-      body.email?.trim().toLowerCase() ??
-      `${body.provider}_${body.code.slice(0, 8)}@oauth.local`;
-    const existing = await this.findUserByEmail(email);
-    const user: AuthUser = existing ?? {
-      id: newId("usr"),
-      email,
-      displayName: body.displayName?.trim() || email.split("@")[0] ?? "User",
-      provider: body.provider,
-      createdAt: Date.now(),
-    };
-    if (!existing) {
-      await this.state.storage.put(USER_PREFIX + user.id, user);
-    }
-    const token = await signToken(user.id, this.secret());
-    await this.audit(user.id, "auth.oauth", user.id, { provider: body.provider });
-    return Response.json({ token, user });
-  }
-
-  private async authUpgrade(request: Request): Promise<Response> {
-    const userOrErr = await this.requireUser(request);
-    if (userOrErr instanceof Response) return userOrErr;
-    const body = (await request.json()) as { email?: string };
-    const email = body.email?.trim().toLowerCase();
-    if (!email?.includes("@")) {
-      return new Response(JSON.stringify({ error: "valid email required" }), { status: 400 });
-    }
-    const upgraded: AuthUser = { ...userOrErr, email, provider: "magic" };
-    await this.state.storage.put(USER_PREFIX + upgraded.id, upgraded);
-    const token = await signToken(upgraded.id, this.secret());
-    await this.audit(upgraded.id, "auth.upgrade", upgraded.id, { email });
-    return Response.json({ token, user: upgraded });
   }
 
   private async authMe(request: Request): Promise<Response> {
     const userOrErr = await this.requireUser(request);
     if (userOrErr instanceof Response) return userOrErr;
     return Response.json({ user: userOrErr });
-  }
-
-  private async findUserByEmail(email: string): Promise<AuthUser | undefined> {
-    const map = await this.state.storage.list<AuthUser>({ prefix: USER_PREFIX });
-    for (const [, u] of map) {
-      if (u.email === email) return u;
-    }
-    return undefined;
   }
 
   private async getConfig(): Promise<Response> {
@@ -298,34 +257,39 @@ export class PlatformDO {
   }
 
   private async putConfig(request: Request): Promise<Response> {
-    const userOrErr = await this.requireUser(request);
-    if (userOrErr instanceof Response) return userOrErr;
+    const refused = await this.requireAdmin(request);
+    if (refused) return refused;
     const body = (await request.json()) as Partial<RemoteConfigPayload>;
     const current =
       (await this.state.storage.get<RemoteConfigPayload>(CONFIG_KEY)) ??
       DEFAULT_REMOTE_CONFIG;
     const merged = { ...current, ...body, featureFlags: { ...current.featureFlags, ...body.featureFlags } };
     await this.state.storage.put(CONFIG_KEY, merged);
-    await this.audit(userOrErr.id, "config.update", CONFIG_KEY);
+    await this.audit(ADMIN_ACTOR, "config.update", CONFIG_KEY);
     return Response.json(merged);
   }
 
-  private async getRoomState(roomId: string): Promise<Response> {
+  private async getRoomState(roomId: string, request: Request): Promise<Response> {
+    const access = await this.requireMember(roomId, request);
+    if (access instanceof Response) return access;
     const state = await this.state.storage.get(ROOM_STATE_PREFIX + roomId);
     return Response.json(state ?? { updatedAt: 0 });
   }
 
   private async putRoomState(roomId: string, request: Request): Promise<Response> {
-    const userOrErr = await this.requireUser(request);
-    if (userOrErr instanceof Response) return userOrErr;
+    const access = await this.requireMember(roomId, request);
+    if (access instanceof Response) return access;
+    if (access.member.role === "viewer") return refuse(403, "viewers can't change the room");
     const body = await request.json();
     const payload = { ...(body as object), updatedAt: Date.now() };
     await this.state.storage.put(ROOM_STATE_PREFIX + roomId, payload);
-    await this.audit(userOrErr.id, "room.state.save", roomId);
+    await this.audit(access.user.id, "room.state.save", roomId);
     return Response.json({ ok: true, updatedAt: payload.updatedAt });
   }
 
-  private async getPresence(roomId: string): Promise<Response> {
+  private async getPresence(roomId: string, request: Request): Promise<Response> {
+    const access = await this.requireMember(roomId, request);
+    if (access instanceof Response) return access;
     const presence = await this.state.storage.get(PRESENCE_PREFIX + roomId);
     return Response.json(presence ?? { peers: [] });
   }
@@ -339,7 +303,9 @@ export class PlatformDO {
     return Response.json({ ok: true });
   }
 
-  private async listMembers(roomId: string): Promise<Response> {
+  private async listMembers(roomId: string, request: Request): Promise<Response> {
+    const access = await this.requireMember(roomId, request);
+    if (access instanceof Response) return access;
     const map = await this.state.storage.list({ prefix: MEMBER_PREFIX + roomId + ":" });
     const members = [...map.values()];
     return Response.json({ members });
@@ -352,16 +318,21 @@ export class PlatformDO {
       role?: string;
       compute?: boolean;
     };
-    const members = await this.state.storage.list({ prefix: MEMBER_PREFIX + roomId + ":" });
-    const isFirst = members.size === 0;
+    const members = await this.state.storage.list<RoomMember>({ prefix: MEMBER_PREFIX + roomId + ":" });
+    const key = MEMBER_PREFIX + roomId + ":" + userOrErr.id;
+    // The first person in owns the room. Coming back keeps the role you had, and
+    // the only role someone can ask for is the lesser one, viewer.
+    const role: RoomMember["role"] =
+      members.get(key)?.role ??
+      (members.size === 0 ? "owner" : body.role === "viewer" ? "viewer" : "member");
     const member = {
       userId: userOrErr.id,
       displayName: userOrErr.displayName,
-      role: isFirst ? "owner" : (body.role ?? "member"),
+      role,
       compute: body.compute ?? false,
       joinedAt: Date.now(),
     };
-    await this.state.storage.put(MEMBER_PREFIX + roomId + ":" + userOrErr.id, member);
+    await this.state.storage.put(key, member);
     await this.audit(userOrErr.id, "room.join", roomId, { role: member.role });
     return Response.json({ member });
   }
@@ -427,13 +398,13 @@ export class PlatformDO {
     const userOrErr = await this.requireUser(request);
     if (userOrErr instanceof Response) return userOrErr;
     const org = await this.state.storage.get<OrgRecord>(ORG_PREFIX + orgId);
-    if (!org) return new Response("not found", { status: 404 });
+    if (!org?.memberIds.includes(userOrErr.id)) return refuse(404, "not found");
     return Response.json({ org });
   }
 
   private async listAudit(request: Request): Promise<Response> {
-    const userOrErr = await this.requireUser(request);
-    if (userOrErr instanceof Response) return userOrErr;
+    const refused = await this.requireAdmin(request);
+    if (refused) return refused;
     const map = await this.state.storage.list<AuditEntry>({ prefix: AUDIT_PREFIX });
     const entries = [...map.values()].sort((a, b) => b.at - a.at).slice(0, 200);
     return Response.json({ entries });
@@ -533,36 +504,33 @@ export class PlatformDO {
     const userOrErr = await this.requireUser(request);
     if (userOrErr instanceof Response) return userOrErr;
     const art = await this.state.storage.get<{
+      userId: string;
       data: string;
       contentType: string;
       name: string;
     }>(ARTIFACT_PREFIX + id);
-    if (!art) return new Response("not found", { status: 404 });
+    if (art?.userId !== userOrErr.id) return refuse(404, "not found");
     return Response.json(art);
   }
 
   private async triggerRoomCreated(request: Request): Promise<Response> {
-    const body = (await request.json()) as { roomId?: string; userId?: string };
-    if (body.userId) {
-      await this.notify(
-        body.userId,
-        "room.created",
-        "Room ready",
-        `Room ${body.roomId ?? ""} is live.`,
-      );
-      await this.audit(body.userId, "trigger.room_created", body.roomId ?? "");
-    }
-    await this.fireWebhooks("room.created", { roomId: body.roomId ?? "" });
+    const body = (await request.json().catch(() => ({}))) as { roomId?: string };
+    const roomId = body.roomId ?? "";
+    const access = await this.requireMember(roomId, request);
+    if (access instanceof Response) return access;
+    if (access.member.role !== "owner") return refuse(403, "room owner only");
+    const userId = access.user.id;
+    await this.notify(userId, "room.created", "Room ready", `Room ${roomId} is live.`);
+    await this.audit(userId, "trigger.room_created", roomId);
+    await this.fireWebhooks("room.created", { roomId }, userId);
     return Response.json({ ok: true });
   }
 
   private async listWebhooks(request: Request): Promise<Response> {
     const userOrErr = await this.requireUser(request);
     if (userOrErr instanceof Response) return userOrErr;
-    const map = await this.state.storage.list({ prefix: WEBHOOK_PREFIX });
-    const webhooks = [...map.values()].filter(
-      (w: { userId?: string }) => w.userId === userOrErr.id,
-    );
+    const map = await this.state.storage.list<{ userId?: string }>({ prefix: WEBHOOK_PREFIX });
+    const webhooks = [...map.values()].filter((w) => w.userId === userOrErr.id);
     return Response.json({ webhooks });
   }
 
@@ -617,7 +585,7 @@ export class PlatformDO {
   private async fireWebhooks(
     event: string,
     payload: Record<string, unknown>,
-    userId?: string,
+    userId: string,
   ): Promise<void> {
     const map = await this.state.storage.list<{
       url: string;
@@ -626,7 +594,7 @@ export class PlatformDO {
       secret?: string;
     }>({ prefix: WEBHOOK_PREFIX });
     for (const [, wh] of map) {
-      if (userId && wh.userId !== userId) continue;
+      if (wh.userId !== userId) continue;
       if (!wh.events.includes(event)) continue;
       try {
         await fetch(wh.url, {
@@ -640,32 +608,9 @@ export class PlatformDO {
     }
   }
 
-  private async authSso(request: Request): Promise<Response> {
-    const body = (await request.json()) as {
-      provider?: string;
-      idToken?: string;
-      email?: string;
-    };
-    if (!body.idToken) {
-      return Response.json({ error: "idToken required" }, { status: 400 });
-    }
-    const email = body.email?.trim().toLowerCase() ?? `sso@${body.provider ?? "idp"}.local`;
-    const user: AuthUser = {
-      id: newId("usr"),
-      email,
-      displayName: email.split("@")[0] ?? "SSO User",
-      provider: "magic",
-      createdAt: Date.now(),
-    };
-    await this.state.storage.put(USER_PREFIX + user.id, user);
-    const token = await signToken(user.id, this.secret());
-    await this.audit(user.id, "auth.sso", user.id, { provider: body.provider });
-    return Response.json({ token, user });
-  }
-
   private async scimListUsers(request: Request): Promise<Response> {
-    const userOrErr = await this.requireUser(request);
-    if (userOrErr instanceof Response) return userOrErr;
+    const refused = await this.requireAdmin(request);
+    if (refused) return refused;
     const map = await this.state.storage.list<AuthUser>({ prefix: USER_PREFIX });
     const resources = [...map.values()].map((u) => ({
       id: u.id,
@@ -696,13 +641,13 @@ export class PlatformDO {
   }
 
   private async complianceExport(request: Request): Promise<Response> {
-    const userOrErr = await this.requireUser(request);
-    if (userOrErr instanceof Response) return userOrErr;
+    const refused = await this.requireAdmin(request);
+    if (refused) return refused;
     const audit = await this.state.storage.list<AuditEntry>({ prefix: AUDIT_PREFIX });
     const entries = [...audit.values()].sort((a, b) => b.at - a.at).slice(0, 500);
     return Response.json({
       exportedAt: Date.now(),
-      actorId: userOrErr.id,
+      actorId: ADMIN_ACTOR,
       auditLog: entries,
       retentionPolicy: { days: 90 },
       dataResidency: "us-default",

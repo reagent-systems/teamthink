@@ -56,12 +56,26 @@ export async function fetchRemoteConfig(): Promise<RemoteConfig> {
     const res = await fetch(`${WORKER_HTTP_URL}/config`, {
       headers: authHeaders(),
     });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const cfg = (await res.json()) as RemoteConfig;
     writeCache(cfg);
     return cfg;
   } catch {
     return readCache() ?? DEFAULT_CONFIG;
   }
+}
+
+export async function saveRemoteConfig(cfg: RemoteConfig, adminToken: string): Promise<void> {
+  const res = await fetch(`${WORKER_HTTP_URL}/config`, {
+    method: "PUT",
+    headers: { ...authHeaders(), "X-TeamThink-Admin": adminToken },
+    body: JSON.stringify(cfg),
+  });
+  if (!res.ok) {
+    const body = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new Error(body.error ?? `HTTP ${res.status}`);
+  }
+  writeCache(cfg);
 }
 
 export function isModelAllowed(modelId: string, cfg: RemoteConfig): boolean {

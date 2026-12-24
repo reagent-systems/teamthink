@@ -3,6 +3,8 @@
 # dependencies
 /node_modules
 /worker/node_modules
+/worker/.wrangler
+/worker/.dev.vars
 /desktop/node_modules
 /desktop/release
 /desktop/dist

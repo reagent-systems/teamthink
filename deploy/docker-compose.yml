@@ -15,7 +15,8 @@ services:
     ports:
       - "8787:8787"
     environment:
-      - AUTH_SECRET=${AUTH_SECRET:-change-me}
+      - AUTH_SECRET=${AUTH_SECRET:?set AUTH_SECRET to a random value, such as from openssl rand -hex 32}
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-}
       - TURN_URL=${TURN_URL:-}
 
   gateway:

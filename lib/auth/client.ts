@@ -48,56 +48,22 @@ export async function signInAnonymous(displayName?: string): Promise<AuthSession
   return session;
 }
 
-export async function signInMagicLink(email: string): Promise<AuthSession> {
-  const data = await platformFetch<{ token: string; user: AuthUser }>(
-    "/auth/magic-link",
-    { method: "POST", body: JSON.stringify({ email }) },
-  );
-  const session = { token: data.token, user: data.user };
-  storeSession(session);
-  emit(session.user);
-  return session;
-}
-
-export async function signInOAuth(
-  provider: "google" | "github",
-  code: string,
-  profile?: { email?: string; displayName?: string },
-): Promise<AuthSession> {
-  const data = await platformFetch<{ token: string; user: AuthUser }>(
-    "/auth/oauth",
-    {
-      method: "POST",
-      body: JSON.stringify({ provider, code, ...profile }),
-    },
-  );
-  const session = { token: data.token, user: data.user };
-  storeSession(session);
-  emit(session.user);
-  return session;
-}
-
-export async function upgradeAnonymous(email: string): Promise<AuthSession> {
-  const data = await platformFetch<{ token: string; user: AuthUser }>(
-    "/auth/upgrade",
-    { method: "POST", body: JSON.stringify({ email }) },
-  );
-  const session = { token: data.token, user: data.user };
-  storeSession(session);
-  emit(session.user);
-  return session;
-}
-
 export function signOut(): void {
   clearSession();
   emit(null);
 }
 
+let guestSignIn: Promise<AuthSession> | null = null;
+
 export async function ensureAuth(displayName?: string): Promise<AuthUser> {
   const existing = getStoredUser();
   if (existing) return existing;
-  const session = await signInAnonymous(displayName);
-  return session.user;
+  // Callers that arrive together share one sign-in. Otherwise each gets its own
+  // guest account, and the last one replaces the account that owns the room.
+  guestSignIn ??= signInAnonymous(displayName).finally(() => {
+    guestSignIn = null;
+  });
+  return (await guestSignIn).user;
 }
 
 export async function refreshMe(): Promise<AuthUser | null> {
@@ -140,9 +106,9 @@ export async function fetchServerPresence(roomId: string): Promise<
   return data.peers ?? [];
 }
 
-export async function triggerRoomCreated(roomId: string, userId: string): Promise<void> {
+export async function triggerRoomCreated(roomId: string): Promise<void> {
   await platformFetch("/triggers/room-created", {
     method: "POST",
-    body: JSON.stringify({ roomId, userId }),
+    body: JSON.stringify({ roomId }),
   });
 }

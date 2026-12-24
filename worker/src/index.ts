@@ -27,13 +27,15 @@ export interface Env {
   REGISTRY: DurableObjectNamespace;
   PLATFORM: DurableObjectNamespace;
   AUTH_SECRET?: string;
+  ADMIN_TOKEN?: string;
+  TURN_URL?: string;
 }
 
 const CORS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
   "Access-Control-Allow-Headers":
-    "content-type,authorization,x-teamthink-app-check,x-api-key",
+    "content-type,authorization,x-teamthink-app-check,x-teamthink-admin,x-api-key",
 };
 
 const ROOM_RE = /^[A-Za-z0-9_-]{1,64}$/;
@@ -287,7 +289,7 @@ export default {
     }
 
     if (url.pathname === "/turn/credentials" && request.method === "GET") {
-      const turnUrl = (env as { TURN_URL?: string }).TURN_URL ?? process.env.TURN_URL;
+      const turnUrl = env.TURN_URL;
       if (!turnUrl) {
         return json({
           servers: [
@@ -438,7 +440,8 @@ export class RoomDO {
     }
     try {
       const stub = env.PLATFORM.get(env.PLATFORM.idFromName("global"));
-      await stub.fetch("https://do/rooms/" + room + "/presence", {
+      // Not one of platformPaths, so callers from outside can't reach it.
+      await stub.fetch("https://do/internal/presence/" + room, {
         method: "PUT",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ peers }),

@@ -105,12 +105,12 @@ export async function uploadArtifact(
   });
 }
 
-export async function listAuditLog(): Promise<
+export async function listAuditLog(adminToken: string): Promise<
   { id: string; at: number; actorId: string; action: string; target: string }[]
 > {
   const data = await platformFetch<{
     entries: { id: string; at: number; actorId: string; action: string; target: string }[];
-  }>("/audit");
+  }>("/audit", { headers: { "X-TeamThink-Admin": adminToken } });
   return data.entries;
 }
 

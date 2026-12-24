@@ -82,7 +82,18 @@ The page needs to know where the signaling Worker lives:
 cd worker
 npm install
 npx wrangler deploy        # first run also creates the Durable Objects
+npx wrangler secret put AUTH_SECRET   # signs sign-in tokens
+npx wrangler secret put ADMIN_TOKEN   # optional: unlocks /admin
 ```
+
+Use a different random value for each, such as from `openssl rand -hex 32`.
+Both need at least 32 characters. Without `AUTH_SECRET`, sessions still connect
+but sign-in, saved rooms and API keys are off. To run the Worker locally with
+`npm run dev`, put the same names in `worker/.dev.vars`. `npm test` checks who
+can reach what.
+
+Guest sign-in is the only method for now. Email, Google, GitHub and SSO are off
+until the Worker can check that an address belongs to the person using it.
 
 This needs a Cloudflare account; SQLite-backed Durable Objects are free-tier
 eligible, so no KV namespace setup is required. Note the deployed URL.

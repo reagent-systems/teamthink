@@ -5,18 +5,19 @@ import Link from "next/link";
 import { Card, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { SignInPanel } from "@/components/auth/SignInPanel";
 import {
   fetchRemoteConfig,
+  saveRemoteConfig,
   type RemoteConfig,
   DEFAULT_REMOTE_CONFIG,
 } from "@/lib/remote-config/client";
 import { listAuditLog } from "@/lib/platform/client";
-import { useAuth } from "@/hooks/useAuth";
 import { WORKER_HTTP_URL } from "@/lib/config";
 
 export default function AdminPage() {
-  const { user } = useAuth();
+  // Kept in memory only, so it is gone when the page closes.
+  const [token, setToken] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [config, setConfig] = useState<RemoteConfig>(DEFAULT_REMOTE_CONFIG);
   const [audit, setAudit] = useState<
     { id: string; at: number; action: string; target: string; actorId: string }[]
@@ -25,17 +26,19 @@ export default function AdminPage() {
 
   useEffect(() => {
     void fetchRemoteConfig().then(setConfig);
-    if (user) void listAuditLog().then(setAudit).catch(() => {});
-  }, [user]);
+  }, []);
+
+  async function run(fn: () => Promise<void>) {
+    setError(null);
+    try {
+      await fn();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Request failed");
+    }
+  }
 
   async function saveConfig() {
-    if (!WORKER_HTTP_URL) return;
-    const { authHeaders } = await import("@/lib/auth/types");
-    await fetch(`${WORKER_HTTP_URL}/config`, {
-      method: "PUT",
-      headers: authHeaders(),
-      body: JSON.stringify(config),
-    });
+    await saveRemoteConfig(config, token);
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   }
@@ -54,7 +57,32 @@ export default function AdminPage() {
         </Badge>
       </div>
 
-      <SignInPanel />
+      <Card>
+        <CardHeader>
+          <CardTitle>Administrator</CardTitle>
+        </CardHeader>
+        <form
+          className="flex flex-wrap gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void run(async () => setAudit(await listAuditLog(token)));
+          }}
+        >
+          <input
+            type="password"
+            aria-label="Admin token"
+            autoComplete="off"
+            value={token}
+            onChange={(e) => setToken(e.target.value)}
+            placeholder="Admin token"
+            className="h-9 min-w-[180px] flex-1 rounded-lg border border-border bg-canvas px-2 text-sm"
+          />
+          <Button size="sm" type="submit" disabled={!token || !WORKER_HTTP_URL}>
+            Load audit log
+          </Button>
+        </form>
+        {error && <p className="pt-2 text-xs text-danger">{error}</p>}
+      </Card>
 
       <Card>
         <CardHeader>
@@ -96,7 +124,7 @@ export default function AdminPage() {
             />
             <span>App Check required</span>
           </label>
-          <Button size="sm" onClick={() => void saveConfig()} disabled={!user}>
+          <Button size="sm" onClick={() => void run(saveConfig)} disabled={!token || !WORKER_HTTP_URL}>
             {saved ? "Saved" : "Save config"}
           </Button>
         </div>

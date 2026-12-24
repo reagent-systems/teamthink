@@ -19,7 +19,8 @@ ingress:
   host: teamthink.local
 
 auth:
-  secret: change-me
+  # Required: a random value of 32 or more characters.
+  secret: ""
 
 airgap:
   enabled: false

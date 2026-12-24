@@ -116,15 +116,22 @@ function fromB64url(s: string): string {
   return atob(s.replace(/-/g, "+").replace(/_/g, "/") + pad);
 }
 
-async function hmac(secret: string, payload: string): Promise<string> {
-  const key = await crypto.subtle.importKey(
+function hmacKey(secret: string): Promise<CryptoKey> {
+  return crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
-    ["sign"],
+    ["sign", "verify"],
   );
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
+}
+
+async function hmac(secret: string, payload: string): Promise<string> {
+  const sig = await crypto.subtle.sign(
+    "HMAC",
+    await hmacKey(secret),
+    new TextEncoder().encode(payload),
+  );
   return b64url(String.fromCharCode(...new Uint8Array(sig)));
 }
 
@@ -145,9 +152,15 @@ export async function verifyToken(
   const parts = token.split(".");
   if (parts.length !== 2) return null;
   const [payload, sig] = parts as [string, string];
-  const expected = await hmac(secret, payload);
-  if (sig !== expected) return null;
   try {
+    // crypto.subtle.verify compares in constant time.
+    const valid = await crypto.subtle.verify(
+      "HMAC",
+      await hmacKey(secret),
+      Uint8Array.from(fromB64url(sig), (c) => c.charCodeAt(0)),
+      new TextEncoder().encode(payload),
+    );
+    if (!valid) return null;
     const data = JSON.parse(fromB64url(payload)) as { sub?: string; exp?: number };
     if (!data.sub || !data.exp || Date.now() > data.exp) return null;
     return { userId: data.sub };
@@ -166,8 +179,24 @@ export async function hashApiKey(raw: string): Promise<string> {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export function authSecret(env: { AUTH_SECRET?: string }): string {
-  return env.AUTH_SECRET ?? "teamthink-dev-secret-change-me";
+const MIN_SECRET_LENGTH = 32;
+
+/** The token-signing secret, or null when none that is long enough is set. */
+export function authSecret(env: { AUTH_SECRET?: string }): string | null {
+  const secret = env.AUTH_SECRET ?? "";
+  return secret.length >= MIN_SECRET_LENGTH ? secret : null;
+}
+
+/** True when the request carries the server's ADMIN_TOKEN. Off until one is set. */
+export async function isAdmin(
+  req: Request,
+  env: { ADMIN_TOKEN?: string },
+): Promise<boolean> {
+  const expected = env.ADMIN_TOKEN ?? "";
+  if (expected.length < MIN_SECRET_LENGTH) return false;
+  const given = req.headers.get("x-teamthink-admin") ?? "";
+  // Comparing hashes means the time taken says nothing about the token.
+  return (await hashApiKey(given)) === (await hashApiKey(expected));
 }
 
 export function parseBearer(req: Request): string | null {
@@ -198,7 +227,7 @@ export function corsJson(data: unknown, status = 200): Response {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
       "Access-Control-Allow-Headers":
-        "content-type,authorization,x-teamthink-app-check,x-api-key",
+        "content-type,authorization,x-teamthink-app-check,x-teamthink-admin,x-api-key",
     },
   });
 }
