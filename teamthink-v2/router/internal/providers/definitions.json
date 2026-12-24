@@ -1769,6 +1769,64 @@
     }
   },
   {
+    "id": "teamthink",
+    "label": "Team Think",
+    "description": "A pool of your own computers running one model together, powered by Potluck.",
+    "category": "local",
+    "website": "https://github.com/reagent-systems/teamthink",
+    "adapter": "openai_compatible",
+    "capabilities": [
+      "chat"
+    ],
+    "media": {},
+    "live": [],
+    "baseUrl": "http://127.0.0.1:7720/v1",
+    "editableBaseUrl": true,
+    "baseUrlSchemes": [
+      "http",
+      "https"
+    ],
+    "auth": {
+      "type": "bearer"
+    },
+    "keyOptional": true,
+    "fields": [],
+    "headers": {},
+    "models": {
+      "extraPaths": [],
+      "optIn": []
+    },
+    "extraModels": [],
+    "billing": {
+      "defaultMode": "free_tier",
+      "freeTierAll": true,
+      "freeTierModels": [],
+      "localOnly": true,
+      "keylessOnly": false,
+      "alwaysFree": [],
+      "trustListingFree": true,
+      "note": "Free only for a server on this machine or your private network."
+    },
+    "limits": {
+      "pool": "model",
+      "account": {
+        "concurrent": 1
+      },
+      "defaults": {},
+      "models": []
+    },
+    "quota": {
+      "headerPeriods": {
+        "requests": "minute",
+        "tokens": "minute"
+      },
+      "plainHeaderMetric": "rpm"
+    },
+    "quirks": {
+      "timeoutMs": 600000
+    }
+  },
+  {
     "id": "custom_openai",
     "label": "Custom OpenAI-compatible",
     "description": "Any endpoint that speaks /v1/chat/completions (vLLM, LiteLLM, TGI, proxies, …).",

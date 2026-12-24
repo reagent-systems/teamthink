@@ -10571,6 +10571,40 @@
       }
     },
     {
+      "id": "teamthink",
+      "expect": {
+        "id": "teamthink",
+        "label": "Team Think",
+        "description": "A pool of your own computers running one model together, powered by Potluck.",
+        "category": "local",
+        "website": "https://github.com/reagent-systems/teamthink",
+        "keyUrl": null,
+        "capabilities": [
+          "chat"
+        ],
+        "baseUrl": "http://127.0.0.1:7720/v1",
+        "editableBaseUrl": true,
+        "keyOptional": true,
+        "fields": [],
+        "connect": null,
+        "billing": {
+          "defaultMode": "free_tier",
+          "freeTierAvailable": true,
+          "freeTierPartial": false,
+          "verified": false,
+          "hasAlwaysFreeModels": false,
+          "note": "Free only for a server on this machine or your private network.",
+          "source": null,
+          "checkedAt": null,
+          "flatRate": null,
+          "slotWaitMs": 45000,
+          "slotMaxWaitMs": 300000,
+          "planAvailable": true,
+          "planNote": null
+        }
+      }
+    },
+    {
       "id": "custom_openai",
       "expect": {
         "id": "custom_openai",
