@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeoRouter — All AI models, one key</title>
+  <meta name="description" content="NeoRouter bundles your AI accounts behind one key, uses free models first and switches automatically when a model is busy or down.">
+  <meta name="theme-color" content="#0e1511" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
+  <meta property="og:site_name" content="NeoRouter">
+  <meta property="og:title" content="NeoRouter — All AI models, one key">
+  <meta property="og:description" content="Self-hosted router for all your AI accounts: free models first, automatic fallback when one is busy or down, one key for every app.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/app/icons/Icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav" data-nav>
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="NeoRouter home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <rect width="100" height="100" rx="22.5" fill="#5a5a40"></rect>
+            <g fill="none" stroke="#ecefe5" stroke-width="5" stroke-linecap="round">
+              <circle cx="50" cy="50" r="17" stroke-dasharray="78 29" transform="rotate(-35 50 50)"></circle>
+              <circle cx="50" cy="50" r="30" stroke-dasharray="150 39" transform="rotate(70 50 50)"></circle>
+            </g>
+            <circle cx="50" cy="50" r="7" fill="#ecefe5"></circle>
+            <circle cx="50" cy="20" r="5.6" fill="#e1b052"></circle>
+          </svg>
+        </span>
+        NeoRouter
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why">Why NeoRouter</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="/status">Status</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost signin" href="/app">Sign in</a>
+        <a class="btn btn-primary" href="https://github.com/NeoLabs-Systems/NeoRouter">GitHub</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" data-mobile-menu>
+      <a href="#why">Why NeoRouter</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="/status">Status</a>
+      <a href="https://github.com/NeoLabs-Systems/NeoRouter">GitHub</a>
+      <a class="btn btn-primary signin" href="/app">Sign in</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="reveal" data-d="1">All the AI models.<br><em>One key.</em></h1>
+            <p class="lede reveal" data-d="2">
+              NeoRouter brings your AI accounts together, from generous free plans to paid ones.
+              Every request goes to the best model available right now. If one is busy or down, the next one answers instead.
+            </p>
+            <div class="hero-actions reveal" data-d="3">
+              <a class="btn btn-primary btn-lg" href="/app" data-start>
+                Get started
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </a>
+              <a class="btn btn-secondary btn-lg" href="#how">See how it works</a>
+            </div>
+            <p class="hero-note reveal" data-d="4">Works with ChatGPT-style and Claude-style apps</p>
+          </div>
+
+          <div class="hero-demo reveal" data-d="2">
+            <div class="picker" data-picker aria-label="NeoRouter checks the available AI models and picks the best one for each request">
+              <p class="picker-prompt" data-picker-prompt>“Why does this test fail only on CI?”</p>
+              <div class="picker-wheel">
+                <ul class="picker-list" data-picker-list></ul>
+                <span class="picker-time" data-picker-time>0.7 s</span>
+              </div>
+              <div class="picker-foot">
+                <span data-picker-status aria-live="polite">Answered by DeepSeek V4.1 Flash</span>
+                <span>free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="facts reveal" data-d="3">
+          <div class="fact"><b>100+</b><span>free models ready to use</span></div>
+          <div class="fact"><b>1 key</b><span>for every app and every model</span></div>
+          <div class="fact"><b>$0</b><span>in free mode, guaranteed</span></div>
+          <div class="fact"><b>Auto</b><span>backup when a model fails</span></div>
+        </div>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why NeoRouter</span>
+          <h2>Stop juggling AI accounts.</h2>
+        </div>
+        <div class="benefits">
+          <article class="benefit reveal">
+            <span class="b-icon" aria-hidden="true">🎁</span>
+            <h3>Use what is free first</h3>
+            <p>Many AI providers give away a lot for free every day. NeoRouter tracks those allowances and uses them before anything costs money. In free mode it never touches a paid model.</p>
+          </article>
+          <article class="benefit reveal" data-d="1">
+            <span class="b-icon" aria-hidden="true">🛟</span>
+            <h3>Always an answer</h3>
+            <p>When a model is overloaded, out of quota or slow, the next good one takes over in a moment. You don't notice, and you don't have to retry.</p>
+          </article>
+          <article class="benefit reveal" data-d="2">
+            <span class="b-icon" aria-hidden="true">🧠</span>
+            <h3>Gets smarter with use</h3>
+            <p>NeoRouter remembers which models answer quickly and reliably and picks them more often. Models that keep failing take a break.</p>
+          </article>
+          <article class="benefit reveal" data-d="3">
+            <span class="b-icon" aria-hidden="true">💶</span>
+            <h3>Spending under control</h3>
+            <p>Give each key a budget, say $5 a month, and NeoRouter stops there. You always see what was used and what is left.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>Set up in three steps.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="s-num">1</span>
+            <h3>Connect your AI accounts</h3>
+            <p>Sign in with OpenRouter in one click, or paste a key from Groq, Google, Mistral and dozens more. NeoRouter checks it and finds every model on its own.</p>
+          </li>
+          <li class="step reveal" data-d="1">
+            <span class="s-num">2</span>
+            <h3>Choose what matters to you</h3>
+            <p>Pick a style and NeoRouter chooses the model for every request.</p>
+            <div class="modes">
+              <span>⚡ Fast</span><span>🎯 Smart</span><span>🛡️ Reliable</span><span>🪙 Cheapest</span><span>✨ Best</span>
+            </div>
+          </li>
+          <li class="step reveal" data-d="2">
+            <span class="s-num">3</span>
+            <h3>Use one key everywhere</h3>
+            <p>Copy your NeoRouter key into any app that works with ChatGPT or Claude. Your chat apps, writing tools and automations now share all your models.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="wrap split">
+        <div class="split-copy reveal">
+          <span class="eyebrow">Privacy</span>
+          <h2>Your conversations stay yours.</h2>
+          <p>NeoRouter runs on your own server. It never saves what you write or what the AI answers. It only keeps simple counts such as how many requests went to which model.</p>
+        </div>
+        <ul class="plainlist reveal" data-d="1">
+          <li>Your provider keys are stored encrypted and are visible only to you.</li>
+          <li>Every person on your server has a private account.</li>
+          <li>Optional two-step sign-in with an authenticator app.</li>
+          <li>Open source under the AGPL-3.0 licence.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="final reveal">
+          <h2>Ready when you are.</h2>
+          <p>Create your account, connect a free AI account and get your first answer in a few minutes.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/app" data-start>Get started</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <rect width="100" height="100" rx="22.5" fill="#5a5a40"></rect>
+                <g fill="none" stroke="#ecefe5" stroke-width="5" stroke-linecap="round">
+                  <circle cx="50" cy="50" r="17" stroke-dasharray="78 29" transform="rotate(-35 50 50)"></circle>
+                  <circle cx="50" cy="50" r="30" stroke-dasharray="150 39" transform="rotate(70 50 50)"></circle>
+                </g>
+                <circle cx="50" cy="50" r="7" fill="#ecefe5"></circle>
+                <circle cx="50" cy="20" r="5.6" fill="#e1b052"></circle>
+              </svg>
+            </span>
+            NeoRouter
+          </a>
+          <p>All your AI accounts behind one key, free models first. Open source and running on your own server.</p>
+        </div>
+
+        <div>
+          <h4>Product</h4>
+          <nav class="footer-links" aria-label="Product">
+            <a href="#why">Why NeoRouter</a>
+            <a href="#how">How it works</a>
+            <a href="#privacy">Privacy</a>
+            <a href="downloads.html">Downloads</a>
+            <a href="/app" class="signin">Open app</a>
+            <a href="/status">Status</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <nav class="footer-links" aria-label="Resources">
+            <a href="https://github.com/NeoLabs-Systems/NeoRouter#-install">Install</a>
+            <a href="downloads.html">Download Centre</a>
+            <a href="api/">API reference</a>
+            <a href="https://github.com/NeoLabs-Systems/NeoRouter">GitHub</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4>Trust</h4>
+          <nav class="footer-links" aria-label="Trust">
+            <a href="https://github.com/NeoLabs-Systems/NeoRouter/blob/main/SECURITY.md">Security</a>
+            <a href="https://github.com/NeoLabs-Systems/NeoRouter/blob/main/LICENSE">AGPL-3.0 license</a>
+            <a href="https://discord.gg/f59rg2RwUT">Community</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>&copy; 2026 NeoRouter</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/surface.js"></script>
+  <script src="js/picker.js"></script>
+  <script src="/js/cookie-notice.js" defer></script>
+</body>
+</html>

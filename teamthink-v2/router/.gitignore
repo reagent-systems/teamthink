@@ -1,0 +1,99 @@
+# Go build and test output
+/neorouter
+/neorouter.exe
+/dist/
+/coverage.out
+/coverage.html
+*.test
+go.work
+go.work.sum
+
+# Logs
+logs/
+*.log
+
+# Coverage
+coverage/
+
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.mobileprovision
+
+# Archives and databases
+*.tgz
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+*~
+
+# Local / generated runtime
+/tmp
+/tmp/
+.neorouter-dev/
+runtime-data/
+deployment/data/
+
+# Flutter / Dart
+flutter_app/.dart_tool/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+flutter_app/.packages
+flutter_app/.pub-cache/
+flutter_app/.pub/
+# The Docker image, the CLI web bundle and the runtime archives all ship the
+# built dashboard, so it travels with the checkout; every other build output
+# stays ignored.
+flutter_app/build/*
+!flutter_app/build/web/
+flutter_app/.idea/
+flutter_app/*.iml
+flutter_app/linux/flutter/ephemeral/
+flutter_app/macos/Flutter/ephemeral/
+flutter_app/windows/flutter/ephemeral/
+flutter_app/**/Generated.xcconfig
+flutter_app/**/flutter_export_environment.sh
+flutter_app/**/*.app
+flutter_app/**/*.dSYM
+flutter_app/**/xcuserdata/
+app.*.symbols
+app.*.map.json
+
+# Misc
+*.class
+*.pyc
+__pycache__/
+.history
+.build/
+.buildlog/
+
+# Local agent and preview config
+.claude/
+
+# Static API docs (neorouter-release api-docs)
+build/api-docs/
+
+# Local video projects (published cuts live in docs/videos/)
+/videos/
+web-archive

@@ -1,0 +1,4305 @@
+{
+  "@@locale": "en",
+  "appName": "NeoRouter",
+  "brandTagline": "INFERENCE ROUTER",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "close": "Close",
+  "create": "Create",
+  "edit": "Edit",
+  "retry": "Try again",
+  "refresh": "Refresh",
+  "copy": "Copy",
+  "copied": "Copied to clipboard.",
+  "saved": "Saved.",
+  "enabled": "Enabled",
+  "disabled": "Disabled",
+  "never": "never",
+  "unlimited": "Unlimited",
+  "search": "Search",
+  "free": "Free",
+  "paid": "Paid",
+  "unknown": "Unknown",
+  "logout": "Sign out",
+  "serverUnreachable": "The server could not be reached.",
+  "groupOverview": "Overview",
+  "groupSetup": "Setup",
+  "groupRouting": "Routing",
+  "navDashboard": "Dashboard",
+  "navProviders": "Connections",
+  "navModels": "Models",
+  "navKeys": "API keys",
+  "navRouting": "Smart routing",
+  "navQuotas": "Free quotas",
+  "navLogs": "Request log",
+  "navPlayground": "Playground",
+  "navSettings": "Settings",
+  "authWelcome": "Welcome back",
+  "authCreate": "Create your account",
+  "authBootstrapTitle": "Set up NeoRouter",
+  "authLoginSubtitle": "Sign in to continue.",
+  "authRegisterSubtitle": "Self-hosted. Your provider keys stay on your server.",
+  "authBootstrapSubtitle": "The first account becomes the administrator.",
+  "username": "Username",
+  "usernameOrEmail": "Username or email",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "signIn": "Sign in",
+  "createAccount": "Create account",
+  "toRegister": "Don't have an account? Register",
+  "toLogin": "Already have an account? Sign in",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordTitle": "Reset password",
+  "forgotPasswordDescription": "Enter your username or email. If the account exists, we send it a link to set a new password.",
+  "forgotPasswordMissing": "Enter your username or email.",
+  "forgotPasswordSubmit": "Send link",
+  "forgotPasswordSent": "If the account exists, a reset link is on its way.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "passwordRules": "At least 12 characters. Avoid your name or email, common words and sequences like 1234.",
+  "passkeySignIn": "Sign in with a passkey",
+  "passkeysTitle": "Passkeys",
+  "passkeysHint": "Sign in with your fingerprint, face or a security key instead of your password.",
+  "passkeysUnsupported": "Adding a passkey needs a browser that supports it, over HTTPS or on localhost.",
+  "passkeyAdd": "Add passkey",
+  "passkeyName": "Name",
+  "passkeyRename": "Rename",
+  "passkeyRemoveTitle": "Delete passkey",
+  "passkeyRemoveConfirm": "“{name}” can no longer be used to sign in.",
+  "@passkeyRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "passkeyNeverUsed": "Not used yet",
+  "passkeyLastUsed": "Last used {date}",
+  "@passkeyLastUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "qrSignIn": "Sign in with your phone",
+  "qrSignInHint": "Scan with a phone that is signed in to this NeoRouter, then approve there.",
+  "qrSignInScanned": "Scanned. Confirm on {device}.",
+  "@qrSignInScanned": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "qrSignInDeclined": "The sign-in was declined.",
+  "qrSignInNewCode": "New code",
+  "qrShowCode": "Show the code",
+  "qrWaitingForCode": "Getting a code…",
+  "qrRefreshesIn": "New code in {seconds} s",
+  "@qrRefreshesIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "orUsePassword": "or use your password",
+  "qrApproveTitle": "Sign in this device?",
+  "qrApproveWarning": "It gets full access to your account “{username}”. Only approve if you started this yourself.",
+  "@qrApproveWarning": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "qrApproveAction": "Approve",
+  "qrApproveDone": "Approved. The other device is signing in.",
+  "qrApproveDeclined": "Declined. Nothing was signed in.",
+  "logoutAll": "Sign out everywhere",
+  "logoutAllHint": "Ends every session of your account, including this one.",
+  "passwordsDontMatch": "Passwords do not match.",
+  "passwordTooShort": "Use a password with at least 12 characters.",
+  "registrationClosed": "Registration is closed. Ask an administrator to open it.",
+  "dashboardEyebrow": "Overview",
+  "dashboardTitle": "Dashboard",
+  "dashboardDescription": "Traffic, cost and health across every provider you connected.",
+  "range24h": "24 h",
+  "range7d": "7 days",
+  "range30d": "30 days",
+  "statRequests": "Requests today",
+  "topModels": "Top models",
+  "requestsShort": "{count} req.",
+  "@requestsShort": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficTitle": "Traffic",
+  "errorsTitle": "Errors",
+  "noTrafficTitle": "Nothing here yet",
+  "noTrafficMessage": "Once your apps send requests, you will see how much, how fast and which models answered.",
+  "endpointTitle": "Your endpoint",
+  "endpointHint": "OpenAI-, Anthropic- and Responses-compatible. Authenticate with a router key.",
+  "quickStartTitle": "Get started",
+  "quickStartProviders": "Add a provider – the key is checked and all models are imported.",
+  "quickStartKeys": "Create a router key with a budget or free-only mode.",
+  "quickStartUse": "Use model \"auto\" or \"provider/model\" from any OpenAI or Anthropic SDK.",
+  "homeAllGood": "Everything is routing smoothly",
+  "homeNeedsAttention": "A provider needs your attention",
+  "homeHealthyOf": "{healthy} of {total} providers healthy",
+  "@homeHealthyOf": {
+    "placeholders": {
+      "healthy": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOpenPlayground": "Open Playground",
+  "homeProblemHint": "Requests skip it until this is fixed.",
+  "homeFix": "Fix",
+  "homeAttentionTitle": "Needs your attention",
+  "homeAttentionHint": "These connections are giving trouble. Requests use the others meanwhile.",
+  "homeAttentionOpen": "Go to connections",
+  "homeConnectTitle": "Connect your app",
+  "homeConnectHint": "Works with any OpenAI or Anthropic SDK. Ask for \"auto\" and NeoRouter picks the model.",
+  "homeKeyHint": "Use a router key, e.g. {name} ({prefix}…).",
+  "@homeKeyHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "homeManage": "Manage",
+  "homeRecent": "Recent requests",
+  "homeAllActivity": "All activity",
+  "homeNoRequests": "No requests yet. Send your first message in the Playground.",
+  "homeQuotaLeft": "{percent} % quota left",
+  "@homeQuotaLeft": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "homeResetsIn": "resets in {time}",
+  "@homeResetsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOk": "OK",
+  "homeRetried": "Retried",
+  "providersEyebrow": "Setup",
+  "providersTitle": "Connections",
+  "providersDescription": "The AI providers NeoRouter can use. Keys are checked when you add them and stored encrypted.",
+  "addProvider": "Add connection",
+  "chooseProvider": "Add a connection",
+  "searchProviders": "Search providers…",
+  "categoryFree": "Free to start",
+  "categoryAggregator": "Aggregators",
+  "categoryPaid": "Paid APIs",
+  "categoryLocal": "Local",
+  "categoryCustom": "Custom",
+  "categorySearch": "Web search",
+  "categoryPlan": "Subscriptions",
+  "kindFree": "Free models",
+  "kindFreeHint": "Never cost anything.",
+  "kindPlan": "Prepaid plans",
+  "kindPlanHint": "Use the allowance of plans you already pay for, like ChatGPT.",
+  "kindPaid": "Paid models",
+  "kindPaidHint": "Billed per use, within the spending limit below.",
+  "kindFreeShort": "Free",
+  "kindPlanShort": "Plans",
+  "kindPaidShort": "Paid",
+  "pickOneKind": "Pick at least one kind of model.",
+  "spendingLimitPer": "per",
+  "budgetFallsBack": "Empty means no limit. Once it is used up, the key keeps going with free models and plans.",
+  "budgetStops": "Empty means no limit. Once it is used up, the key stops until the reset.",
+  "chatgptSignIn": "Sign in with ChatGPT",
+  "chatgptSignInAgain": "Sign in again",
+  "chatgptSignInHint": "NeoRouter shows a code. Enter it on the OpenAI page with the account that has your ChatGPT plan.",
+  "chatgptEnterCode": "Enter this code at OpenAI",
+  "chatgptOpenPage": "Open the OpenAI page",
+  "chatgptWaiting": "Waiting for you to confirm…",
+  "chatgptExpired": "The code expired. Start again.",
+  "chatgptConnected": "ChatGPT connected",
+  "nousSignIn": "Sign in with Nous Portal",
+  "nousSignInAgain": "Sign in again",
+  "nousSignInHint": "NeoRouter shows a code. Enter it in Nous Portal to let it use your subscription and credits.",
+  "nousEnterCode": "Enter this code in Nous Portal",
+  "nousOpenPage": "Open Nous Portal",
+  "nousWaiting": "Waiting for you to confirm…",
+  "nousExpired": "The code expired. Start again.",
+  "nousConnected": "Nous Portal connected",
+  "nousSignedInAs": "Signed in as {email}",
+  "@nousSignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "apiKey": "API key",
+  "apiKeyOptional": "API key (optional)",
+  "apiKeyKeep": "API key (leave empty to keep the current one)",
+  "baseUrl": "Base URL",
+  "displayNameLabel": "Display name",
+  "slugLabel": "Name in model ids",
+  "slugHint": "Models are addressed as {slug}/<model>.",
+  "@slugHint": {
+    "placeholders": {
+      "slug": {
+        "type": "String"
+      }
+    }
+  },
+  "billingMode": "Billing",
+  "billingFree": "Free tier – no payment method",
+  "billingPaid": "Paid account",
+  "billingFreeWarning": "Choose the free plan only if no payment method is on file with this provider. NeoRouter double-checks where it can.",
+  "billingAlwaysFreeNote": "Some models of this provider are always free, independent of billing.",
+  "getKey": "Get a key",
+  "checkAndAdd": "Connect",
+  "providerAdded": "Key verified – {count} models imported.",
+  "@providerAdded": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "providerAddedUnverified": "Saved. The key could not be verified yet: {message}",
+  "@providerAddedUnverified": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "statusHealthy": "Working",
+  "statusInvalid": "Key rejected",
+  "statusError": "Not reachable",
+  "statusUnknown": "Not checked",
+  "statusDisabled": "Disabled",
+  "modelsCount": "{count} chosen",
+  "@modelsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "revalidate": "Check key",
+  "syncModels": "Refresh models",
+  "probeQuota": "Check balance",
+  "markFixed": "Mark as fixed",
+  "markFixedDone": "Fresh start: NeoRouter forgot the cooldowns and will try this connection again.",
+  "markFixedStillFailing": "Fresh start, but the key check says: {message}",
+  "@markFixedStillFailing": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "removeProvider": "Remove connection",
+  "removeProviderConfirm": "Remove {name}? Its models are no longer used. You can add it again at any time.",
+  "@removeProviderConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editProvider": "Edit",
+  "lastChecked": "Checked {time}",
+  "@lastChecked": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncedModels": "{count} models synced.",
+  "@syncedModels": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "noProvidersTitle": "No connections yet",
+  "noProvidersMessage": "Connect an AI provider and NeoRouter imports all of its models.",
+  "quotaProbeResult": "{metric}: {remaining}",
+  "@quotaProbeResult": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "quotaProbeEmpty": "This provider does not report a balance.",
+  "modelsEyebrow": "Catalog",
+  "modelsTitle": "Models and routings",
+  "modelsDescription": "Everything your connections offer. NeoRouter learns how smart, fast and reliable each model is and picks the best one for you.",
+  "searchModels": "Search models…",
+  "filterAll": "All",
+  "filterFree": "Free",
+  "filterEnabled": "Enabled",
+  "filterTools": "Tools",
+  "filterVision": "Vision",
+  "filterIssues": "Problems",
+  "intelligence": "Smart",
+  "speed": "Fast",
+  "reliability": "Reliable",
+  "cost": "Cheap",
+  "price": "Price",
+  "pricePerMillion": "{input} / {output} per 1M tokens",
+  "@pricePerMillion": {
+    "placeholders": {
+      "input": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "priceUnknown": "Price unknown",
+  "contextWindow": "{tokens} context",
+  "@contextWindow": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "tools": "Tools",
+  "vision": "Vision",
+  "reasoning": "Reasoning",
+  "freeReasonManualFree": "Marked free by you",
+  "freeReasonManualPaid": "Marked paid by you",
+  "freeReasonProviderFreeModel": "Free model of this provider",
+  "freeReasonListedZeroPrice": "Provider lists a price of 0",
+  "freeReasonFreeTierAccount": "Free-tier account",
+  "freeReasonPaid": "Paid",
+  "freeReasonPriceUnknown": "Price unknown – not counted as free",
+  "freeReasonBilledObserved": "Paid: the provider reported a charge for it",
+  "freeReasonNoFreeTier": "Paid: no free quota on this account",
+  "freeReasonNotInFreeTier": "Paid: not part of the free tier",
+  "freeReasonBillingActive": "Paid: billing is active on this account",
+  "freeReasonBillingUnverified": "Not free until the free plan is verified",
+  "billingVerifiedFree": "Free plan verified",
+  "billingDetectedPaid": "Billing active",
+  "billingUnverified": "Free plan not verified",
+  "modelSettings": "Model settings",
+  "overrideFree": "Free or paid",
+  "overrideAuto": "Automatic",
+  "overrideForceFree": "Always free",
+  "overrideForcePaid": "Always paid",
+  "inputPrice": "Input USD / 1M",
+  "outputPrice": "Output USD / 1M",
+  "intelligenceOverride": "Intelligence override (0–1, empty = automatic)",
+  "intelligenceSource": "Source: {source}",
+  "@intelligenceSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "resetHealth": "Reset health",
+  "healthReset": "Penalties and cooldowns cleared.",
+  "enableAll": "Turn all on",
+  "disableAll": "Turn all off",
+  "enableFreeOnly": "Use only free models",
+  "measured": "{latency} · {tps} tokens/s · {samples} requests",
+  "@measured": {
+    "placeholders": {
+      "latency": {
+        "type": "String"
+      },
+      "tps": {
+        "type": "String"
+      },
+      "samples": {
+        "type": "String"
+      }
+    }
+  },
+  "notMeasured": "Not used yet",
+  "penaltyLabel": "Penalty {value}",
+  "@penaltyLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "unavailableUntil": "{reason} until {time}",
+  "@unavailableUntil": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noModelsTitle": "No models found",
+  "noModelsMessage": "Try another filter or connect another provider.",
+  "modelsShown": "{count} models",
+  "@modelsShown": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "keysEyebrow": "Access",
+  "keysTitle": "API keys",
+  "keysDescription": "Keys let your apps use NeoRouter. Decide per key whether it may use paid models and how much it may spend.",
+  "createKey": "Create key",
+  "editKey": "Edit key",
+  "keyName": "Name",
+  "keyMode": "Model access",
+  "budget": "Limit in USD (empty = no limit)",
+  "budgetPeriod": "Budget period",
+  "periodTotal": "one-time",
+  "periodMonthly": "month",
+  "periodDaily": "day",
+  "budgetResets": "Budget applies",
+  "budgetResetsHint": "A one-time budget does not refill.",
+  "paceAhead": "Plenty left: better models are allowed",
+  "paceOnTrack": "On track for the period",
+  "paceTight": "At this pace about {forecast} by the reset: NeoRouter prefers cheaper models",
+  "@paceTight": {
+    "placeholders": {
+      "forecast": {
+        "type": "String"
+      }
+    }
+  },
+  "paceOver": "Used up until the reset",
+  "rpmLimit": "Requests per minute (empty = no limit)",
+  "allowedModels": "Allowed models and routings – one per line, * as wildcard (empty = all)",
+  "defaultProfile": "Routing style for \"auto\"",
+  "keySecretTitle": "Copy your new key",
+  "keySecretBody": "For your security it is shown only once. Paste it into your app where it asks for an API key.",
+  "revoke": "Revoke",
+  "revokeConfirm": "Revoke {name}? Apps using it stop working immediately.",
+  "@revokeConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "revoked": "Revoked",
+  "spentOf": "{spent} of {budget} spent",
+  "@spentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "spentNoBudget": "{spent} spent",
+  "@spentNoBudget": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "resetsAt": "resets {time}",
+  "@resetsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lastUsed": "Last used {time}",
+  "@lastUsed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noKeysTitle": "No API keys yet",
+  "noKeysMessage": "Create a key and paste it into any app that works with OpenAI or Claude.",
+  "deleteKeyConfirm": "Delete {name} permanently?",
+  "@deleteKeyConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routingEyebrow": "Auto router",
+  "routingTitle": "Smart routing",
+  "routingDescription": "When an app asks for \"auto\", NeoRouter picks the model for each request. Choose what matters most to you.",
+  "presetBalanced": "Balanced",
+  "presetFast": "Fastest",
+  "presetSmart": "Smartest",
+  "presetCustom": "My style",
+  "presetSlider": "Profile",
+  "weights": "Weights",
+  "constraints": "Constraints",
+  "customProfiles": "Custom profiles",
+  "profileName": "Name",
+  "saveProfile": "Save as profile",
+  "updateProfile": "Update profile",
+  "profileUsage": "Use it as model \"auto:{id}\" or set it as a key default.",
+  "@profileUsage": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "previewTitle": "Right now it would choose",
+  "previewHint": "Which models \"{style}\" would choose right now – nothing is sent.",
+  "@previewHint": {
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "previewPrompt": "Test prompt",
+  "previewFreeOnly": "Only free models",
+  "previewTools": "Needs tools",
+  "previewVision": "Needs vision",
+  "runPreview": "Check",
+  "score": "Score",
+  "excluded": "Excluded: {reason}",
+  "@excluded": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonNotFree": "not free",
+  "reasonNoTools": "no tool support",
+  "reasonNoVision": "no vision",
+  "reasonContext": "context too small",
+  "reasonCooldown": "cooling down",
+  "reasonCircuit": "paused after errors",
+  "reasonRateLimited": "rate limited",
+  "reasonQuota": "quota used up",
+  "reasonBudget": "over budget",
+  "reasonPriceUnknown": "price unknown",
+  "reasonDisabled": "disabled",
+  "reasonAccount": "provider unavailable",
+  "reasonAuth": "key rejected",
+  "reasonNotAvailable": "not available",
+  "reasonPayment": "payment required",
+  "reasonNoFreeQuota": "no free quota on this account",
+  "quotasEyebrow": "Limits",
+  "quotasTitle": "Free quotas",
+  "quotasDescription": "Usage against each provider’s limits. Limits come from provider headers, documented free tiers or are learned from errors.",
+  "sharedLimits": "Shared account limits",
+  "perModelLimits": "Per model",
+  "metricRpm": "Requests per minute",
+  "metricRpd": "Requests per day",
+  "metricTpm": "Tokens per minute",
+  "metricTpd": "Tokens per day",
+  "usedOf": "{used} of {limit}",
+  "@usedOf": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceHeader": "from provider",
+  "sourceCurated": "documented",
+  "sourceLearned": "learned",
+  "sourceManual": "manual",
+  "sourceError": "observed",
+  "balance": "Balance",
+  "noQuotaData": "No limits reported yet. They appear after the first requests.",
+  "onlyFreeModels": "Free models without known limits: {count}",
+  "@onlyFreeModels": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "logsEyebrow": "Insights",
+  "logsTitle": "Request log",
+  "logsDescription": "Metadata only – prompts and answers are never stored.",
+  "filterErrors": "Errors",
+  "filterSuccess": "Successful",
+  "fallbackTrail": "Fallback trail",
+  "attempts": "{count} attempts",
+  "@attempts": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tokensInOut": "{input} → {output} tokens",
+  "@tokensInOut": {
+    "placeholders": {
+      "input": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "ttft": "TTFT {value}",
+  "@ttft": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noLogsTitle": "No requests yet",
+  "noLogsMessage": "Requests appear here as soon as your apps call the endpoint.",
+  "playgroundEyebrow": "Test",
+  "playgroundTitle": "Playground",
+  "playgroundDescription": "Chat through the real router with one of your keys.",
+  "selectKey": "API key",
+  "modelField": "Model (auto, auto:fast, provider/model)",
+  "systemPrompt": "System prompt (optional)",
+  "messageHint": "Message NeoRouter…",
+  "send": "Send",
+  "clearChat": "Clear",
+  "routedTo": "{model} · {latency}",
+  "@routedTo": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "latency": {
+        "type": "String"
+      }
+    }
+  },
+  "playgroundNeedsKey": "Create an API key first – the Playground uses it just like your apps do.",
+  "settingsTitle": "Settings",
+  "settingsScopeYou": "You",
+  "settingsScopeServer": "This server",
+  "settingsAccountDescription": "Your name, email and password.",
+  "settingsAppearanceDescription": "Theme and language of this dashboard.",
+  "settingsUsage": "Usage",
+  "settingsUsageDescription": "Spread free and plan limits evenly until they reset.",
+  "smoothTitle": "Even out usage",
+  "smoothHint": "Free and metered plan allowances follow observed balances, reset times and your learned demand. When every eligible source needs to save allowance, requests wait or return a retry time.",
+  "smoothSwitch": "Spread limits until they reset",
+  "smoothOn": "On. Limits are spread over their whole period.",
+  "smoothOff": "Off. Requests use limits as fast as they come.",
+  "smoothLearning": "NeoRouter is still learning how you use it. This unlocks by itself once there is enough to go by.",
+  "smoothPausedLearning": "On, but paused until there is enough data again.",
+  "smoothHomeNote": "Limits are being spread until they reset. Keys with a high priority are not held back.",
+  "smoothStatusActive": "Active",
+  "smoothStatusOff": "Off",
+  "smoothStatusLearning": "Learning",
+  "smoothNeedDays": "Days of history",
+  "smoothNeedActiveDays": "Days with requests (last 14)",
+  "smoothNeedRequests": "Answered requests (last 14 days)",
+  "smoothNeedCoverage": "Free and plan requests on connections with known limits (last 7 days)",
+  "smoothProgress": "{have} of {need}",
+  "@smoothProgress": {
+    "placeholders": {
+      "have": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "smoothHowTitle": "How it works",
+  "smoothHowDaily": "Daily limits: track the remaining balance and real reset time, reserving room for the hours when you usually need it. Token estimates include learned output sizes.",
+  "smoothHowPlans": "Metered plans: learn how much requests spend and reserve that allowance between provider updates. Paid concurrency slots have no allowance to spread.",
+  "smoothHowPriority": "High-priority keys bypass pacing. Pay-per-use models and flat-rate slots are unaffected; provider limits and key budgets still apply.",
+  "caIntro": "Pick your app and NeoRouter gives you exactly what to paste, then checks that it works.",
+  "caStepApp": "App",
+  "caStepPlace": "Where it runs",
+  "caStepSetup": "Set up",
+  "caSearch": "Search apps",
+  "caGroupAll": "All",
+  "caGroupCoding": "Coding",
+  "caGroupChat": "Chat",
+  "caGroupAutomation": "Automation",
+  "caGroupDeveloper": "Your own code",
+  "caNoApps": "No app matches. \"Other app (OpenAI-compatible)\" works with almost any app.",
+  "caWhereTitle": "Where does {app} run?",
+  "@caWhereTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caPlaceLocal": "On this computer",
+  "caPlaceLocalHint": "Installed on the same computer as NeoRouter.",
+  "caPlaceDocker": "In Docker on this computer",
+  "caPlaceDockerHint": "In a container on the same computer as NeoRouter.",
+  "caPlaceNetwork": "On another device at home",
+  "caPlaceNetworkHint": "Another computer, phone or server in the same network.",
+  "caPlaceInternet": "Somewhere on the internet",
+  "caPlaceInternetHint": "A cloud service, or an app that calls through its own servers.",
+  "caUsual": "Usual for this app",
+  "caReachable": "Works",
+  "caNotReachable": "Not reachable yet",
+  "caCloudOnly": "{app} sends requests through its own servers, so only an internet address works.",
+  "@caCloudOnly": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caOpenTitle": "NeoRouter only lets this computer in",
+  "caOpenHint": "Containers and other devices cannot reach it yet. Opening it lets them in; every request still needs a NeoRouter key.",
+  "caOpenButton": "Let containers and devices in",
+  "caOpenAskAdmin": "Ask an admin of this NeoRouter to let containers and devices in (Settings → Connect your apps).",
+  "caRestarting": "NeoRouter is restarting to apply this …",
+  "caRestartBack": "Done: containers and devices can reach NeoRouter now.",
+  "caRestartManual": "Saved. Restart NeoRouter once to apply it:",
+  "caPublicUrlHint": "NeoRouter has no internet address yet. Put it behind a domain (for example with a reverse proxy or a tunnel) and set NEOROUTER_PUBLIC_URL to it.",
+  "caDockerLinuxHint": "On Linux, the app’s container also needs this, so the address works:",
+  "caNoLanAddress": "No network address found on this computer.",
+  "caContinue": "Continue",
+  "caBack": "Back",
+  "caKeyTitle": "Key for {app}",
+  "@caKeyTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caKeyCreate": "Create a key for {app}",
+  "@caKeyCreate": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caKeyCreateHint": "Its own key, so you can see its usage and switch it off on its own.",
+  "caKeyCreated": "Created. It is shown only now; it is already filled in below.",
+  "caKeyExisting": "Use a key I already have",
+  "caKeyExistingHint": "Put your nrt_ key where it says nrt_… below.",
+  "caModelTitle": "Model",
+  "caModelAuto": "auto: NeoRouter picks the best model for each request",
+  "caModelChange": "Change",
+  "caModelAutoRoute": "Automatic",
+  "caInApp": "In {app}",
+  "@caInApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caDownload": "Download",
+  "caWaiting": "Waiting for the first request from {app} …",
+  "@caWaiting": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caWaitingHint": "Send a message in {app}; this updates by itself.",
+  "@caWaitingHint": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caConnected": "{app} is connected",
+  "@caConnected": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caConnectedDetail": "Last answer from {model}{time}.",
+  "@caConnectedDetail": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caSeen": "{app} reached NeoRouter",
+  "@caSeen": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caSeenHint": "The key works. Send a message in {app} to try a real answer.",
+  "@caSeenHint": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caFailed": "{app} got through, but the request failed",
+  "@caFailed": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caUnknownModel": "{app} asked for the model \"{model}\", which does not exist here.",
+  "@caUnknownModel": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "caDidYouMean": "Did you mean one of these? Copy it into {app}, or use \"auto\".",
+  "@caDidYouMean": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caNothingYet": "Nothing has arrived yet. Check that:",
+  "caCheckAddress": "the address is exactly the one above, including /v1",
+  "caCheckKey": "the key was copied completely (it starts with nrt_)",
+  "caCheckDocker": "if {app} runs in Docker, you picked \"In Docker on this computer\"",
+  "@caCheckDocker": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "caAnother": "Connect another app",
+  "settingsConnectDescription": "Connect any app step by step, with a check that it works.",
+  "settingsServerDescription": "Sign-ups, people and model metadata. Only admins see this page.",
+  "settingsAppliesInstantly": "Changes apply instantly",
+  "serverTitle": "Server",
+  "profileTitle": "Profile",
+  "themeLabel": "Theme",
+  "themeHint": "Follows your device unless you pick one.",
+  "languageHint": "Only the dashboard. The gateway is language-neutral.",
+  "passwordHint": "At least 12 characters, without your name, common words or sequences. You will be signed out afterwards.",
+  "signOutHint": "Sign out of NeoRouter in this browser.",
+  "appearance": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "languageSystem": "System",
+  "account": "Account",
+  "displayName": "Display name",
+  "saveProfileButton": "Save profile",
+  "changePassword": "Change password",
+  "securityTitle": "Security",
+  "accountDataTitle": "Your data",
+  "accountExportTitle": "Export account data",
+  "accountExportHint": "Your profile, connections, settings, pools and usage history as one file. Passwords and API keys are not included.",
+  "accountExport": "Export",
+  "accountKeysTitle": "Export saved API keys",
+  "accountKeysHint": "The keys of your connections in plain text, as a separate file. Needs two-factor authentication.",
+  "accountKeysNeedTwoFactor": "Turn on two-factor authentication under Security first. The keys leave the server in plain text, so this needs more than your password.",
+  "accountKeysWarning": "Anyone with this file can use your providers on your bill. Keep it somewhere safe and delete it when you no longer need it.",
+  "accountImportTitle": "Import API keys",
+  "accountImportHint": "Adds the connections from a key file exported from NeoRouter. Each key is checked with its provider; keys you already have are skipped.",
+  "accountImport": "Import",
+  "accountImportConfirm": "{count} keys found: {names}",
+  "@accountImportConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "accountImportNotAFile": "This is not a NeoRouter key file.",
+  "accountImportWorking": "Checking the keys with their providers …",
+  "accountImportDone": "Import finished",
+  "accountImportImported": "Added: {names}",
+  "@accountImportImported": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "accountImportSkipped": "Already there: {names}",
+  "@accountImportSkipped": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "accountImportFailed": "Not added:",
+  "accountImportNothing": "Nothing was added.",
+  "accountDeleteTitle": "Delete account",
+  "accountDeleteHint": "Deletes your account with all connections, keys, settings and history. Your pools are told you left. This cannot be undone.",
+  "accountDelete": "Delete account",
+  "accountDeleteConfirm": "Everything in this account is deleted for good. Export your data first if you want to keep it.",
+  "accountDeleted": "Your account was deleted.",
+  "accountExported": "Downloaded.",
+  "accountLastAdmin": "You are the only admin. Make someone else an admin first.",
+  "accountWrongPassword": "The password is not correct.",
+  "accountTooManyTries": "Too many wrong tries. Wait a few minutes and try again.",
+  "accountTypeToConfirm": "Type {name} to confirm",
+  "@accountTypeToConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountKeysGroupTitle": "Saved API keys",
+  "sessionsTitle": "Signed-in devices",
+  "sessionsHint": "Sign a device out if you no longer use it or do not recognise it.",
+  "sessionsCurrent": "This device",
+  "sessionsEmpty": "No signed-in devices.",
+  "sessionsUnknownDevice": "Unknown device",
+  "sessionsSignedIn": "Signed in {date}",
+  "@sessionsSignedIn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "emailChangeTitle": "Change email",
+  "emailChangeMessage": "Confirm with your password to use {email}.",
+  "@emailChangeMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailPending": "{email} is waiting for confirmation. Open the link sent there.",
+  "@emailPending": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailUnconfirmed": "This address is not confirmed yet.",
+  "emailResend": "Send link again",
+  "emailLinkSent": "Confirmation link sent.",
+  "accountWrongCode": "That code did not work. A code works once, so wait for the next one.",
+  "twoFactorTitle": "Two-factor authentication",
+  "twoFactorOn": "2FA on",
+  "twoFactorOff": "2FA off",
+  "twoFactorDisabledHint": "Ask for a code from an authenticator app at every sign-in.",
+  "twoFactorEnabledHint": "Sign-in asks for an authenticator code. {count} recovery codes left.",
+  "@twoFactorEnabledHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "twoFactorEnable": "Turn on",
+  "twoFactorDisable": "Turn off",
+  "twoFactorNewCodes": "New recovery codes",
+  "twoFactorPasswordPrompt": "Confirm your password to set up two-factor authentication.",
+  "twoFactorContinue": "Continue",
+  "twoFactorScanHint": "Scan the QR code with an authenticator app (1Password, Google Authenticator, Authy, …) or enter the key by hand. Then type the 6-digit code it shows.",
+  "twoFactorManualKey": "Setup key",
+  "twoFactorCode": "Authenticator code",
+  "twoFactorCodeHint": "6-digit code or a recovery code",
+  "twoFactorCodeOrRecovery": "Authenticator or recovery code",
+  "twoFactorVerify": "Verify",
+  "twoFactorCodesHint": "Store these recovery codes somewhere safe. Each one works once if you lose your authenticator. They are shown only now.",
+  "twoFactorCodesSaved": "I saved them",
+  "twoFactorDisablePrompt": "Enter your password and a current code to turn off two-factor authentication.",
+  "twoFactorNewCodesPrompt": "New codes replace all old ones. Enter your password and a current code.",
+  "twoFactorDisabledNotice": "Two-factor authentication is off.",
+  "twoFactorBack": "Use a different account",
+  "twoFactorLoginTitle": "Two-step sign-in",
+  "twoFactorLoginSubtitle": "Enter the code from your authenticator app.",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "passwordChanged": "Password changed. Sign in again.",
+  "connectApps": "Connect your apps",
+  "connectAppsHint": "Replace nrt_… with one of your router keys.",
+  "registrationOpenLabel": "Allow new registrations",
+  "registrationOpenHint": "When off, only existing accounts can sign in.",
+  "users": "Users",
+  "roleAdmin": "Admin",
+  "roleUser": "User",
+  "you": "you",
+  "disableUser": "Disable",
+  "enableUser": "Enable",
+  "makeAdmin": "Make admin",
+  "makeUser": "Make user",
+  "deleteUserConfirm": "Delete {name} with all providers, keys and logs?",
+  "@deleteUserConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "metadataSources": "Model metadata",
+  "metadataHint": "Prices, context sizes and intelligence estimates come from models.dev and OpenRouter. An Artificial Analysis key adds benchmark-based intelligence scores.",
+  "aaKey": "Artificial Analysis API key (optional)",
+  "aaConfigured": "Artificial Analysis key is configured.",
+  "refreshMetadata": "Refresh metadata now",
+  "metadataRefreshed": "Metadata refreshed.",
+  "lastFetched": "{source}: {time}",
+  "@lastFetched": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notFetched": "not fetched yet",
+  "navAnalytics": "Analytics",
+  "analyticsEyebrow": "Insights",
+  "analyticsTitle": "Analytics",
+  "analyticsDescription": "How your traffic, latency, cost and providers behave over time.",
+  "chartRequests": "Requests",
+  "chartSuccess": "Successful",
+  "chartErrors": "Errors",
+  "chartLatency": "Latency",
+  "chartP50": "p50",
+  "chartP95": "p95",
+  "chartTokens": "Tokens",
+  "chartInput": "Input",
+  "chartOutput": "Output",
+  "chartCost": "Cost (USD)",
+  "chartFreeShare": "Served free",
+  "providerShare": "Traffic by provider",
+  "modelTable": "Models",
+  "keyUsage": "Router keys",
+  "apiFormats": "API formats",
+  "attemptOutcomes": "Attempt outcomes",
+  "attemptOutcomesHint": "Every upstream attempt, including fallbacks and hedges.",
+  "latencyDistribution": "Latency distribution",
+  "colRequests": "Requests",
+  "colSuccess": "Success",
+  "colLatency": "p50 / p95",
+  "colTokens": "Tokens",
+  "colCost": "Cost",
+  "upTo": "≤ {value}",
+  "@upTo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "over": "> {value}",
+  "@over": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fetchModels": "Fetch models",
+  "modelsFound": "{count} models found",
+  "@modelsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "modelsFetchFailed": "Could not list models: {message}",
+  "@modelsFetchFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "manualModels": "Additional model ids (one per line)",
+  "manualModelsHint": "Used when the endpoint has no /models list or misses some models.",
+  "authHeaderLabel": "Key header (empty = Authorization: Bearer)",
+  "customHeaders": "Extra headers (Name: value, one per line)",
+  "modelsPathLabel": "Models path (empty = /models)",
+  "advancedOptions": "Advanced",
+  "keyStatus": "Key: {status}",
+  "@keyStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "connectOpenRouter": "Connect with OpenRouter",
+  "connectOpenRouterHint": "One click: sign in at OpenRouter and the key is created and stored automatically.",
+  "orManualKey": "or paste a key",
+  "openRouterConnected": "OpenRouter connected – models imported.",
+  "openRouterFailed": "OpenRouter connection failed: {message}",
+  "@openRouterFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "navAdmin": "Admin",
+  "adminDescription": "Run this server: accounts, sign-ups, server details, local models and model metadata.",
+  "adminSearchHint": "Search admin settings, e.g. registration",
+  "nothingMatches": "Nothing matches",
+  "registrationTitle": "Sign-ups",
+  "usersCount": "{count} accounts on this server.",
+  "@usersCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "updatesTitle": "Updates",
+  "updatesHint": "NeoRouter updates itself from GitHub. Your settings, keys and usage are kept.",
+  "updateChannel": "Channel",
+  "updateChannelHint": "Stable follows main. Beta gets new features first.",
+  "channelStable": "Stable",
+  "channelBeta": "Beta",
+  "updateCheckNow": "Check now",
+  "updateNeverChecked": "Not checked yet",
+  "updateUpToDate": "You have the latest version",
+  "updateCheckFailed": "Couldn't reach GitHub. Showing the last result.",
+  "updateContainerTitle": "Runs from a container image",
+  "updateContainerHint": "Update the image instead of the code inside it. Data on the volume is kept.",
+  "updateNotGitTitle": "Can't update itself",
+  "updateNotGitHint": "This install did not come from Git. Run neorouter update in a terminal.",
+  "updateDetails": "Details of the last update",
+  "updateReadyTitle": "Version {version} is ready",
+  "@updateReadyTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateReadySubtitle": "You have {current} · {channel} channel",
+  "@updateReadySubtitle": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "updateNow": "Update now",
+  "updateWhatsNew": "What's new",
+  "updateConfirmTitle": "Update to {version}?",
+  "@updateConfirmTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateConfirmMessage": "NeoRouter saves a backup, installs the new version and restarts. This takes a few minutes. If anything fails, it goes back to the current version.",
+  "updatingTitle": "Updating NeoRouter",
+  "updatingToTitle": "Updating to {version}",
+  "@updatingToTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateReconnecting": "Restarting NeoRouter…",
+  "updateHandsOff": "Nothing to do here. This page reconnects by itself when NeoRouter is back.",
+  "updateDoneTitle": "Updated to {version}",
+  "@updateDoneTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDoneReloading": "Reloading the app to load the new version…",
+  "updateReload": "Reload",
+  "updateFailedTitle": "The update did not finish",
+  "serverInfoHint": "What this NeoRouter instance runs and where apps reach it.",
+  "versionLabel": "Version",
+  "capabilitiesLabel": "Capabilities",
+  "settingsSearchHint": "Search settings",
+  "settingsScopeApp": "This app",
+  "settingsScopeAppHint": "Applies to this browser",
+  "settingsScopeYouHint": "Saved to your account",
+  "settingsSavedOnSubmit": "Saved when you press Save",
+  "navHome": "Home",
+  "navActivity": "Activity",
+  "navSectionServer": "Server",
+  "capChat": "Chat",
+  "capEmbedding": "Embeddings",
+  "capRerank": "Ranking",
+  "capImage": "Images",
+  "capAudio": "Audio",
+  "capSpeech": "Speech",
+  "capSearch": "Web search",
+  "capTranscription": "Transcription",
+  "capVideo": "Video",
+  "capModeration": "System One models",
+  "capOther": "Other",
+  "capChatHint": "Text and vision models that answer messages.",
+  "capEmbeddingHint": "Turn text into vectors for search and memory.",
+  "capRerankHint": "Sort search results by relevance.",
+  "capImageHint": "Create and edit images.",
+  "capAudioHint": "Speech to text, text to speech and music.",
+  "capSpeechHint": "Read text aloud in a natural voice.",
+  "capSearchHint": "Find current pages on the web, for you and as a tool for chat models.",
+  "capTranscriptionHint": "Turn recordings into text and subtitles.",
+  "capVideoHint": "Create short videos from a description.",
+  "capLive": "Live voice",
+  "capLiveHint": "Talk in real time: the model listens and answers with its own voice.",
+  "capModerationHint": "Fast decision models such as Jev: they classify, check and decide in a split second instead of writing long answers.",
+  "capOtherHint": "Specialised models such as translation or document parsing.",
+  "capComingSoon": "NeoRouter already found {count} of these models in your connections and will route them in a coming update.",
+  "@capComingSoon": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "capSoon": "Soon",
+  "greetMorning": "Good morning, {name}",
+  "@greetMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetAfternoon": "Good afternoon, {name}",
+  "@greetAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetEvening": "Good evening, {name}",
+  "@greetEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatusOk": "Everything is running. {count} connections are working.",
+  "@homeStatusOk": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatusIssue": "1 connection needs your attention. Requests use the others meanwhile.",
+  "homeStatusIssues": "{count} connections need your attention. Requests use the others meanwhile.",
+  "@homeStatusIssues": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatusEmpty": "Connect an AI provider to get started.",
+  "homeLast7Days": "Last 7 days",
+  "metricRequests": "Requests",
+  "metricAnswered": "Answered",
+  "metricSpent": "Spent",
+  "metricFreeShare": "{percent} % free",
+  "@metricFreeShare": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "metricResponse": "Avg. response time",
+  "homeSeeAll": "See all",
+  "homeRecentActivity": "Recent activity",
+  "homeModelsLine": "{total} models · {free} free",
+  "@homeModelsLine": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "homeUseTitle": "Use NeoRouter in your apps",
+  "homeUseBody": "Paste this address and one of your API keys into any app that works with OpenAI or Claude.",
+  "homeGetKey": "Get an API key",
+  "homeShowExamples": "Show code examples",
+  "homeHideExamples": "Hide code examples",
+  "setupTitle": "Finish setting up",
+  "setupProgress": "{done} of {total} done",
+  "@setupProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "setupStep1Title": "Connect an AI provider",
+  "setupStep1Body": "Add a key from Groq, Google, OpenRouter or another provider. NeoRouter finds all its models.",
+  "setupStep2Title": "Create an API key",
+  "setupStep2Body": "One key for your apps, optionally limited to free models or a budget.",
+  "setupStep3Title": "Send your first message",
+  "setupStep3Body": "Try it in the Playground.",
+  "setupStart": "Start",
+  "problemTitle": "{name} needs attention",
+  "@problemTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "problemFailingTitle": "{name} is not answering",
+  "@problemFailingTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "problemFailing": "{successes} of {attempts} attempts worked in the last day.",
+  "@problemFailing": {
+    "placeholders": {
+      "successes": {
+        "type": "String"
+      },
+      "attempts": {
+        "type": "String"
+      }
+    }
+  },
+  "problemCapacityTitle": "Many requests go unanswered",
+  "problemCapacity": "{failed} of {requests} failed in the last day. Your connections cannot keep up: connect more, or send less.",
+  "@problemCapacity": {
+    "placeholders": {
+      "failed": {
+        "type": "String"
+      },
+      "requests": {
+        "type": "String"
+      }
+    }
+  },
+  "problemKeyRejected": "The provider rejected the key. Update it to use this connection again.",
+  "requestFailed": "Failed: {reason}",
+  "@requestFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "agoNow": "just now",
+  "agoMinutes": "{count} min ago",
+  "@agoMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "agoHours": "{count} h ago",
+  "@agoHours": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "activityDescription": "What your apps asked for and how NeoRouter answered. Only metadata is kept – never your messages.",
+  "tabOverview": "Overview",
+  "tabRequests": "Requests",
+  "keyMaxPriceTitle": "Max price per million tokens",
+  "keyMaxPricePerMillion": "per million tokens",
+  "tabLearned": "Learned",
+  "learnedEmptyTitle": "Nothing learned yet",
+  "learnedEmptyMessage": "NeoRouter learns from every answer. Send a few requests and watch this fill up.",
+  "learnedExperience": "Experience",
+  "learnedExperienceCaption": "recent answers",
+  "learnedKnowHow": "Kinds of work",
+  "learnedKnowHowCaption": "{count} models compared",
+  "@learnedKnowHowCaption": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedRescued": "Rescued",
+  "learnedRescuedCaption": "by a backup, 30 days",
+  "learnedFirstTry": "First choice answered",
+  "learnedFirstTryCaption": "when a model was free",
+  "learnedUpFrom": "up from {value}",
+  "@learnedUpFrom": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedWas": "was {value}",
+  "@learnedWas": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedCurveTitle": "How often its first choice answers",
+  "learnedNoCapacity": "{count} requests found no model free in 30 days",
+  "@learnedNoCapacity": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedMapTitle": "What works for what",
+  "learnedMapHelp": "Every model you can use right now, scored out of 100 for each kind of work: benchmarks first, then your ratings, measured speed and how reliably it answered. Move the slider to weigh them differently. Price is not part of it.",
+  "learnedSources": "Benchmarks: Artificial Analysis; OpenRouter (openrouter.ai), CC BY 4.0.",
+  "learnedNotTried": "Not tried yet: benchmarks only",
+  "learnedBestLineNew": "{score} of 100 · not tried yet, benchmarks only",
+  "@learnedBestLineNew": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedTuneTitle": "Best for what you need",
+  "learnedTuneFast": "Speed",
+  "learnedTuneBalanced": "Balanced",
+  "learnedTuneSmart": "Quality",
+  "learnedTuneFree": "Free only",
+  "learnedTuneNoFree": "No free model has answered yet.",
+  "learnedLegendWorse": "Lower",
+  "learnedLegendBetter": "Higher",
+  "learnedLegendBest": "Best",
+  "learnedLegendEstimated": "~ partly estimated, no benchmark",
+  "learnedLegendFails": "Often fails for you",
+  "learnedCellScore": "Score: {value} of 100",
+  "@learnedCellScore": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedCellBenchmark": "Benchmarks and ratings: {value}",
+  "@learnedCellBenchmark": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedCellEstimate": "Estimated quality: {value}, no benchmark yet",
+  "@learnedCellEstimate": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedCellSpeed": "Speed: {value}",
+  "@learnedCellSpeed": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedBestLine": "{score} of 100 · {rate} worked · {answers} answers",
+  "@learnedBestLine": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "answers": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedCellLine": "{rate} worked · {answers} answers",
+  "@learnedCellLine": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "answers": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedCellVotes": "Rated {liked} up, {disliked} down",
+  "@learnedCellVotes": {
+    "placeholders": {
+      "liked": {
+        "type": "String"
+      },
+      "disliked": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedBestTitle": "Best for each kind of work",
+  "learnedFastestTitle": "Fastest it has measured",
+  "learnedWorked": "{rate} worked",
+  "@learnedWorked": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedFoundTitle": "Found out on its own",
+  "learnedLimitRpm": "{name} allows {value} requests a minute",
+  "@learnedLimitRpm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedLimitRpd": "{name} allows {value} requests a day",
+  "@learnedLimitRpd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedLimitTpm": "{name} allows {value} tokens a minute",
+  "@learnedLimitTpm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedLimitTpd": "{name} allows {value} tokens a day",
+  "@learnedLimitTpd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedRoom": "{name} needs room for {value} tokens to finish",
+  "@learnedRoom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedResting": "{name} is resting until {time}",
+  "@learnedResting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedReasonLimit": "It reached its limit",
+  "learnedReasonAccount": "The account needs attention",
+  "learnedReasonMissing": "It isn't available right now",
+  "learnedReasonIncompatible": "It can't handle these requests",
+  "learnedReasonFailing": "It kept failing",
+  "metricTokens": "{count} tokens",
+  "@metricTokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "metricTypicalResponse": "Typical response",
+  "metricSlowest": "slowest 5 %: {value}",
+  "@metricSlowest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartResponseTime": "Response time",
+  "chartTypical": "Typical",
+  "chartSlowest": "Slowest 5 %",
+  "topModelsTitle": "Most used models",
+  "keySectionModels": "Models",
+  "keySectionRouting": "Routing",
+  "proxyCheckNow": "Check all now",
+  "proxyLastCheck": "Checked {ago} · {ok} of {count} working · every hour",
+  "@proxyLastCheck": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proxyNotChecked": "Checked automatically every hour",
+  "proxySelectAll": "Select all",
+  "proxySelected": "{count} selected",
+  "@proxySelected": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proxyEnableAction": "Enable",
+  "proxyDisableAction": "Disable",
+  "proxyDeleteSelected": "Delete {count} proxies? This cannot be undone.",
+  "@proxyDeleteSelected": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proxyHealthy": "Ready",
+  "proxyResting": "Resting",
+  "proxyOff": "Off",
+  "proxyLatencyChart": "Fastest proxies",
+  "discoveryBenchmarks": "Benchmarks",
+  "discoveryBenchHint": "Measured model performance, brought together. Explore the evidence and compare two models side by side.",
+  "discoveryMeasuredModels": "Measured models",
+  "discoveryMethod": "How scores are combined",
+  "discoveryMethodHint": "Raw scores stay on their original scales. Each test becomes a percentile among models measured by that source, within the same model kind. Test percentiles are averaged per source, then sources receive equal weight. Missing tests are excluded, never scored as zero. Coverage differs: compare shared tests for a fairer view. This is a relative ranking, not an accuracy percentage.",
+  "discoverySources": "Sources",
+  "discoverySourceHint": "Uses the latest successfully collected data. Refresh reloads this view; source collection follows the instance sync schedule.",
+  "discoveryNotSynced": "Not collected yet",
+  "discoveryUpdated": "Updated {date}",
+  "@discoveryUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryCoverage": "{sources} sources · {tests} tests",
+  "@discoveryCoverage": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "tests": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryScore": "Combined score",
+  "discoverySourceFilter": "Benchmark source",
+  "discoveryAllSources": "All sources",
+  "discoveryKind": "Model kind",
+  "discoveryFreeHint": "Verified zero-price OpenRouter listings. Provider free tiers depend on your connected accounts.",
+  "discoveryFreeOnly": "Confirmed free only",
+  "discoveryFree": "Free listing",
+  "discoverySearchModels": "Search models",
+  "discoveryCompare": "Compare two models",
+  "discoveryCompareHint": "Choose up to two models from the ranking. They must be the same kind.",
+  "discoverySelectCompare": "Compare {name}",
+  "@discoverySelectCompare": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryRemoveCompare": "Remove {name} from comparison",
+  "@discoveryRemoveCompare": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryCompareLimit": "Remove a selection first, or choose the same model kind.",
+  "discoveryChartScore": "Score",
+  "discoveryChartValue": "Score vs price",
+  "discoveryPriceAxis": "Price per 1M tokens (log)",
+  "discoveryNoPrices": "No prices known for these models.",
+  "discoveryShared": "{count} shared tests",
+  "@discoveryShared": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryBreakdown": "Benchmark breakdown",
+  "discoveryNoShared": "These models have no shared tests in the collected data. Their overall rankings use different evidence.",
+  "discoveryTestScale": "Raw score · percentile bar · {count} measured peers",
+  "@discoveryTestScale": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryEmpty": "No measured results yet",
+  "discoveryEmptyHint": "Results appear after metadata sources have been collected. Try a different search or filter if sources are already available.",
+  "discoveryPrevious": "Previous page",
+  "discoveryNext": "Next page",
+  "discoveryPage": "Page {page} · {count} models",
+  "@discoveryPage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mostUsedProviders": "Most used providers",
+  "providerUsageTotal": "Total",
+  "providerUsageAverage": "Average per key",
+  "providerUsageAverageHint": "Requests divided by provider keys used in this period and filter. Unused keys are excluded.",
+  "providerUsageUnavailable": "Average unavailable: missing connection history",
+  "providerUsageAverageLine": "{requests} / key · keys: {keys}",
+  "@providerUsageAverageLine": {
+    "placeholders": {
+      "requests": {
+        "type": "String"
+      },
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "byConnection": "By connection",
+  "byKey": "By API key",
+  "rankingLine": "{count} · {latency}",
+  "@rankingLine": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "latency": {
+        "type": "String"
+      }
+    }
+  },
+  "tooltipRequests": "{count} requests · {errors} failed",
+  "@tooltipRequests": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAnswered": "Answered",
+  "filterFailed": "Failed",
+  "logsPrivacyHint": "NeoRouter never stores what you or the model wrote – only which model answered, how fast and what it cost.",
+  "detailRequested": "Asked for",
+  "detailKey": "API key",
+  "detailResponse": "Response time",
+  "detailFirstToken": "First words after",
+  "detailTokens": "Tokens",
+  "detailCost": "Cost",
+  "detailFormat": "Interface",
+  "detailTime": "Time",
+  "detailRoute": "Route",
+  "outcomeAnswered": "answered",
+  "outcomeSlower": "was slower – cancelled",
+  "outcomeBusy": "was busy – skipped",
+  "outcomeFailed": "failed ({reason})",
+  "@outcomeFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tabConnected": "Connected",
+  "tabLimits": "Usage limits",
+  "accountFreePlan": "Free plan",
+  "accountPaidPlan": "Paid account",
+  "accountPaidWithFree": "Paid account · {count} free models",
+  "@accountPaidWithFree": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "accountFreeModelsOnly": "Free models only",
+  "accountFreeVerified": "Free plan, verified",
+  "accountBillingActive": "Billing is active – nothing counts as free",
+  "accountNotVerified": "Free plan, not verified yet",
+  "moreActions": "More actions",
+  "chooseProviderHint": "Pick the service you have a key for. Providers marked \"Free models\" can be used without paying.",
+  "getKeyAt": "Get a key at {name}",
+  "@getKeyAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "billingOptionFree": "Free tier",
+  "billingOptionFreeModels": "Free models only",
+  "billingOptionFreeModelsHint": "No credits on this account. NeoRouter uses only its free models and skips the rest.",
+  "billingOptionFreeHint": "No payment method on file. NeoRouter only uses the free models.",
+  "billingOptionPlan": "Prepaid plan",
+  "billingOptionPlanHint": "A subscription with an included allowance. Used first while there is room; stops when it is used up.",
+  "billingOptionPlanPaid": "Plan, then pay per use",
+  "billingOptionPlanPaidHint": "The allowance first; after that requests are billed and count against key budgets.",
+  "billingOptionPaid": "Pay per use",
+  "billingOptionPaidHint": "Every request to a paid model is billed and counts against your API keys' budgets.",
+  "accountPrepaidPlan": "Prepaid plan",
+  "accountPlanThenPaid": "Plan, then pay per use",
+  "includedInPlan": "Included in plan",
+  "metricPlanRequests": "Plan requests",
+  "metricPlan5h": "Plan, 5-hour window",
+  "metricPlanWeek": "Plan, this week",
+  "metricPlanMonth": "Plan, this month",
+  "billingPaidHint": "Requests to paid models are billed by the provider and count against your API keys' budgets.",
+  "testConnection": "Test connection",
+  "probeOk": "The key works – {count} models found.",
+  "@probeOk": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "limitsDescription": "Each provider's limits and what is left of today's allowance. To change a limit, open the connection’s menu on the Providers tab.",
+  "limitRenewed": "renewed, counts again from the next request",
+  "limitResets": "resets {time}",
+  "@limitResets": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "limitConcurrent": "Requests at once",
+  "limitConcurrentValue": "up to {count}, learned from its answers",
+  "@limitConcurrentValue": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "limitConcurrentDocumented": "up to {count}",
+  "@limitConcurrentDocumented": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "limitsSectionTitle": "Limits",
+  "limitsInvalid": "Enter a whole number, 1 or more.",
+  "providerLimitsChooseConnection": "Choose which connection to edit.",
+  "trafficLimitsTitle": "Traffic limits",
+  "providerTrafficLimitsHint": "Applies to all models on this connection. Enter a limit to override NeoRouter’s estimate, or leave it blank for automatic limits. Provider restrictions still apply.",
+  "keyTrafficLimitsHint": "Applies only to this key. Leave a field blank to use the connections’ limits.",
+  "limitAutomatic": "automatic",
+  "limitSharedValue": "{value} for all models",
+  "@limitSharedValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "limitPerModelValue": "{value} per model",
+  "@limitPerModelValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "limitSourceCurated": "documented",
+  "limitSourceHeader": "reported by the provider",
+  "limitSourceLearned": "learned from its answers",
+  "limitSourceManual": "set by you",
+  "limitsPerModelTitle": "Limits per model ({count})",
+  "@limitsPerModelTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "limitShortRpm": "{value}/min",
+  "@limitShortRpm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "limitShortRpd": "{value}/day",
+  "@limitShortRpd": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "limitShortTpm": "{value} tokens/min",
+  "@limitShortTpm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "limitShortTpd": "{value} tokens/day",
+  "@limitShortTpd": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "addAnotherAccount": "Add another account",
+  "limitsModelsRoom": "{room} of {total} models have room today",
+  "@limitsModelsRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "filterProvider": "Filter by connection",
+  "allConnections": "All connections",
+  "showMore": "Show more ({count} left)",
+  "@showMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "factWhyFree": "Free or paid",
+  "factContext": "Context",
+  "factMeasured": "Measured",
+  "keyAccessTitle": "What can this key use?",
+  "keyBudgetTitle": "Spending limit",
+  "keyNameHint": "e.g. Laptop or Home Assistant",
+  "keySecretDone": "Done",
+  "keyUsed": "used {time}",
+  "@keyUsed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "keyNeverUsed": "not used yet",
+  "revokedKeys": "Revoked keys ({count})",
+  "@revokedKeys": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "keysFooter": "Each app should get its own key. If a key leaks, revoke it – your other apps keep working.",
+  "presetBalancedHint": "A good mix of quality, speed, reliability and cost. Used when nothing else is set.",
+  "presetFastHint": "The shortest wait for an answer, from models that rarely fail.",
+  "presetSmartHint": "The most capable models, even if they take longer.",
+  "presetCheaperNote": "Whatever the profile, of two models with similar quality the cheaper one is used.",
+  "autoKeyDefault": "Auto (key default)",
+  "presetBalancedDefault": "Balanced (default)",
+  "stylesTitle": "Routing styles",
+  "stylesHint": "Use a style by asking for its model name, e.g. \"auto:fast\", or choose one per API key.",
+  "customStylesTitle": "Your own styles",
+  "customStylesHint": "Decide yourself how much quality, speed, reliability and cost matter.",
+  "createStyle": "New style",
+  "editStyle": "Edit style",
+  "weightsTitle": "What matters",
+  "previewDefaultPrompt": "Explain quicksort in two sentences.",
+  "previewNone": "No model fits right now. Connect a provider or turn off \"free models only\".",
+  "previewSkipped": "{count} models skipped",
+  "@previewSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "previewMostLikely": "most likely",
+  "playgroundEmptyTitle": "What would you like to try?",
+  "playgroundEmptyHint": "Messages go through the real router with your key, so you see which model answers and how fast.",
+  "suggestion1": "Explain how a rainbow forms in two sentences",
+  "suggestion2": "Write a friendly reminder for a team meeting",
+  "suggestion3": "Give me three dinner ideas with chickpeas",
+  "newChat": "New chat",
+  "modelPicker": "Model",
+  "modelSpecific": "Specific model…",
+  "modelSpecificHint": "e.g. groq/openai/gpt-oss-120b",
+  "systemPromptTitle": "Instructions",
+  "systemPromptHint": "Optional: how the assistant should behave, e.g. \"Answer briefly and in German.\"",
+  "thinking": "Thinking…",
+  "enterToSend": "Enter to send · Shift+Enter for a new line",
+  "groupModels": "Models",
+  "groupAccess": "Access",
+  "capComingSoonTitle": "{kind} – coming soon",
+  "@capComingSoonTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "capRouter": "Other routers",
+  "capRouterHint": "Services such as OpenRouter Auto or Jev Router that pick a model themselves. NeoRouter does the routing for you, so they are only listed.",
+  "metricSaved": "Saved with free models",
+  "metricSavedCaption": "{spent} spent · {percent} % free",
+  "@metricSavedCaption": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "styleBuiltIn": "Built-in styles",
+  "styleUseTitle": "Use this style",
+  "styleUseHint": "Ask for this model name in any app, or choose the style for an API key.",
+  "styleUseRow": "Model name for your apps",
+  "styleWeightsHint": "How much each quality counts when NeoRouter compares models. A model also has to be decent on everything that matters.",
+  "freeMode": "Free only",
+  "freeModeOnHint": "Only free models answer. Turn off to let NeoRouter also use paid models this key may use.",
+  "freeModeOffHint": "Paid models may answer too, within this key's budget.",
+  "freeModeLocked": "This API key only uses free models.",
+  "freeModeLockedExplain": "This API key is set to \"Only free models\", so it always stays free. To allow paid models, pick another key or change this one under API keys.",
+  "navProcessing": "Privacy & compression",
+  "processingTitle": "Privacy & compression",
+  "processingDescription": "What happens to every request before it leaves your server: hide private data from providers and make prompts smaller.",
+  "privacyShield": "Privacy shield",
+  "compressionTitle": "Compression",
+  "privacyHiddenValues": "Values hidden",
+  "privacyProtectedRequests": "Protected requests",
+  "last30Days": "last 30 days",
+  "ofRequests": "of {count} requests",
+  "@ofRequests": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyHowItWorks": "Private values are swapped for placeholders like [EMAIL_1] before a request leaves your server. The AI only ever sees the placeholder, and NeoRouter puts the real value back into its answer.",
+  "privacyEnable": "Hide private data",
+  "privacyEnableHint": "Applies to every API key and the Playground. Embeddings, image and video prompts and web searches only get the values set to \"Hide only\".",
+  "privacyWhatToHide": "What to hide",
+  "privacyModesHint": "\"Hide & restore\" puts the value back into the answer. \"Hide only\" keeps it hidden for good – best for passwords and card numbers.",
+  "modeOff": "Off",
+  "modeRestore": "Hide & restore",
+  "modeHide": "Hide only",
+  "catEmail": "Email addresses",
+  "catEmailHint": "anna@example.com",
+  "catPhone": "Phone numbers",
+  "catPhoneHint": "International and local formats.",
+  "catIban": "Bank accounts",
+  "catIbanHint": "IBAN (checked with its checksum), BIC, and account numbers named as such.",
+  "catCard": "Payment cards",
+  "catCardHint": "Real card numbers (issuer and checksum match), and security codes and expiry dates next to them.",
+  "catIp": "Network addresses",
+  "catIpHint": "IPv4, IPv6 and MAC addresses, except localhost.",
+  "catSecret": "Passwords & API keys",
+  "catSecretHint": "More than 250 key formats, private keys, \"password: …\", passwords in links, cookies, webhook links, one-time codes and wallet recovery phrases.",
+  "catBirthdate": "Dates of birth",
+  "catBirthdateHint": "Dates next to words like \"born\" or \"geb.\".",
+  "catCrypto": "Crypto wallets",
+  "catCryptoHint": "Bitcoin, Ethereum, Litecoin, Tron, Monero and Solana addresses.",
+  "catLocation": "Locations",
+  "catLocationHint": "GPS coordinates and Plus Codes.",
+  "catVehicle": "Vehicles",
+  "catVehicleHint": "Number plates and vehicle identification numbers.",
+  "catCustom": "Your private terms",
+  "catCustomHint": "The words you list below.",
+  "catPerson": "Last names",
+  "catPersonHint": "First names stay, last names are hidden: \"Anna [LASTNAME_1]\".",
+  "catAddress": "Postal addresses",
+  "catAddressHint": "Street and number, postcode and town.",
+  "catOrganization": "Organizations",
+  "catOrganizationHint": "Employers, clinics, schools – found by AI detection.",
+  "catId": "ID, tax and insurance numbers",
+  "catIdHint": "Steuer-ID, VAT IDs, ID cards, passports, social security and health insurance numbers from Germany, Europe, the UK and the US.",
+  "privacyTermsTitle": "Your private terms",
+  "privacyTermsHint": "Names, your company, your street – anything that should never reach a provider. One per line.",
+  "privacyTermsPlaceholder": "Anna Schmidt\nAcme Holding\nHauptstraße 5",
+  "privacyAllowTitle": "Never hide",
+  "privacyAllowHint": "Values that may always go out, one per line. Start with @ to allow a whole mail domain, e.g. your company's.",
+  "privacyAllowPlaceholder": "@acme.example\nsupport@acme.example",
+  "privacyAiTitle": "AI detection",
+  "privacyAiHint": "Everything above is found on your server in about a millisecond, without AI. OpenAI's privacy filter, also running on this server, can read each new message to find names, addresses and what the rules miss.",
+  "privacyAiEnable": "Also look with AI",
+  "privacyAiEnableHint": "Runs on this server, so no provider sees the text. Adds a fraction of a second to new messages; the first one after a quiet while waits for the model to load.",
+  "privacyTryHint": "Paste a text to see exactly what a provider would receive. Nothing is sent to a model (except AI detection, if it is on).",
+  "privacyTrySample": "Hi, I am Anna Schmidt, born 14.07.1988, living at Lindenstraße 12, 50674 Köln. Please send the invoice to anna.schmidt@example.de and call me at +49 170 1234567. My IBAN is DE89 3704 0044 0532 0130 00, my tax ID 86 095 742 719, the server password: hunter2pw.",
+  "privacyTryResult": "{count} values hidden",
+  "@privacyTryResult": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTryFoundBy": "Found by: {list}",
+  "@privacyTryFoundBy": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyFootnote": "Hidden values never leave your server and are never written to disk; the mapping lives only for the duration of one request. Detection is a strong safety net, not a guarantee – keep very sensitive data out of prompts.",
+  "compressionSaved": "Tokens saved",
+  "compressionRequests": "Compressed requests",
+  "compressionLevel": "Level",
+  "compressionLevelHint": "Smaller prompts are cheaper, faster and fit more models. Higher levels save more but drop older details.",
+  "levelOff": "Off",
+  "levelOffHint": "Requests are sent exactly as your app wrote them.",
+  "levelLossless": "Lossless",
+  "levelLosslessHint": "Removes extra whitespace, minifies JSON and drops duplicate blocks. The meaning never changes; code is left untouched.",
+  "levelBalanced": "Balanced",
+  "levelBalancedHint": "Lossless, plus: repeated log lines are collapsed, JSON lists become compact tables and very long tool outputs keep their start and end. Recommended for agents.",
+  "levelAggressive": "Aggressive",
+  "levelAggressiveHint": "Balanced, plus: older tool outputs are hidden and older long messages are shortened. Research shows this keeps agents about as accurate at half the cost. Your latest message is never cut.",
+  "compressionEngines": "Steps",
+  "compressionEnginesHint": "Each step only applies when it actually makes the request smaller.",
+  "compressionLimits": "When to compress",
+  "compressionMinTokens": "Start lossy steps from (tokens)",
+  "compressionMinTokensHint": "Shorter requests only get lossless clean-up.",
+  "compressionKeepRecent": "Recent messages kept whole",
+  "compressionKeepRecentHint": "Older messages may be shortened, these never.",
+  "compressionTarget": "Token target (optional)",
+  "compressionTargetHint": "If a request is still larger, the oldest messages are left out until it fits.",
+  "engWhitespace": "Clean up whitespace",
+  "engWhitespaceHint": "Trailing spaces and runs of empty lines, outside code.",
+  "engJsonMinify": "Minify JSON",
+  "engJsonMinifyHint": "Same data without indentation.",
+  "engDedupe": "Drop duplicate blocks",
+  "engDedupeHint": "Large texts sent twice are kept once (the newest).",
+  "engRepeatedLines": "Collapse repeated lines",
+  "engRepeatedLinesHint": "\"line repeated 40 more times\" instead of 40 identical log lines.",
+  "engJsonTables": "JSON lists as tables",
+  "engJsonTablesHint": "Lists of objects with the same fields list each field name once.",
+  "engTrimToolOutput": "Trim long tool output",
+  "engTrimToolOutputHint": "Keeps the beginning and end, where results and errors usually are.",
+  "engMaskOldToolOutput": "Hide older tool output",
+  "engMaskOldToolOutputHint": "Only the last three tool results stay complete.",
+  "engCondenseHistory": "Shorten older messages",
+  "engCondenseHistoryHint": "Long older messages keep their start and end.",
+  "engTokenTarget": "Enforce the token target",
+  "engTokenTargetHint": "Leaves out the oldest messages if needed.",
+  "compressionTryHint": "Paste a long text or log to see how much the current level saves.",
+  "compressionTryResult": "{before} → {after} tokens",
+  "@compressionTryResult": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "tryItTitle": "Try it",
+  "tryItRun": "Show result",
+  "tryItSent": "What a provider would receive",
+  "pgEmbedHint": "One text per line. NeoRouter turns each into a vector and shows how similar they are.",
+  "pgEmbedRun": "Create vectors",
+  "pgEmbedResult": "{count} vectors with {dims} numbers each",
+  "@pgEmbedResult": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dims": {
+        "type": "String"
+      }
+    }
+  },
+  "pgSimilarity": "Similarity",
+  "pgPinned": "This key now always uses {model} for embeddings, so your vectors stay comparable.",
+  "@pgPinned": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "pgImageHint": "Describe the picture you want.",
+  "pgImageRun": "Create image",
+  "pgSize": "Size",
+  "pgSpeechHint": "Type what should be read aloud.",
+  "pgSpeechRun": "Read aloud",
+  "pgVoice": "Voice",
+  "pgVoiceDefault": "Default voice",
+  "pgPlay": "Play",
+  "pgStop": "Stop",
+  "pgDownload": "Download",
+  "pgTranscribeHint": "Choose a recording (up to 25 MB) and NeoRouter turns it into text.",
+  "pgChooseFile": "Choose audio file",
+  "pgUseSpeech": "Use the spoken text",
+  "pgTranscribeRun": "Transcribe",
+  "pgTranslate": "Translate to English",
+  "pgCheckHint": "Paste a message. A System One model decides in a split second whether it is safe.",
+  "pgCheckRun": "Check",
+  "pgSafe": "Looks safe",
+  "pgCheckSafety": "Harmful content",
+  "pgCheckInjection": "Prompt attacks",
+  "pgFlagged": "Flagged",
+  "pgVideoHint": "Describe a short scene. Videos take a few minutes and are never free.",
+  "pgVideoRun": "Create video",
+  "pgSeconds": "{count} seconds",
+  "@pgSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pgVideoStatus": "Status: {status}",
+  "@pgVideoStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "pgNoModels": "None of your connections offers this kind of model yet.",
+  "pgAddProvider": "Add a provider",
+  "unitPrice": "Price per unit (USD)",
+  "unitImage": "per image",
+  "unitSecond": "per second",
+  "unitMinute": "per minute of audio",
+  "unitMchar": "per million characters",
+  "unitSearch": "per search",
+  "pgSearchHint": "Search the web through your search engines. Chat models use the same engines when a request turns web search on.",
+  "pgSearchRun": "Search",
+  "pgNoResults": "No results.",
+  "activityKind": "Kind",
+  "unitPriceLabel": "{price} {unit}",
+  "@unitPriceLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "unitKind": "Billed",
+  "navTeam": "Network",
+  "teamTitle": "Network",
+  "teamDescription": "Let other people help manage your NeoRouter. You decide per person what they may see and change. Everything they create stays yours.",
+  "inviteSomeone": "Invite someone",
+  "teamMembersTitle": "People in your team",
+  "teamMembersHint": "They work in your space with the rights you gave them.",
+  "noMembersTitle": "Nobody here yet",
+  "noMembersMessage": "Create an invite link and send it to the person. They need an account on this server.",
+  "inviteLinksTitle": "Open invite links",
+  "inviteLinksHint": "Anyone with an open link can join. Revoke links you no longer need.",
+  "joinTeamTitle": "Someone else's team",
+  "joinTeamLabel": "Got an invite link?",
+  "joinTeamHint": "Join to help manage that person's NeoRouter. Your own space stays as it is.",
+  "useInviteLink": "Use invite link",
+  "memberOfTitle": "You are in {name}'s team",
+  "@memberOfTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberOfHint": "Switch spaces in the sidebar to work there.",
+  "youMay": "You may",
+  "openSpaceOf": "Open {name}'s space",
+  "@openSpaceOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveTeam": "Leave team",
+  "leaveTeamConfirm": "Leave {name}'s team? You lose access until they invite you again. What you created there stays.",
+  "@leaveTeamConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editPermissions": "Change rights",
+  "permissionsFor": "What {name} may do",
+  "@permissionsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeMember": "Remove from team",
+  "removeMemberConfirm": "Remove {name}? They lose access right away. Keys and providers they created stay.",
+  "@removeMemberConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noPermissions": "Nothing yet",
+  "permissionCount": "{count} rights",
+  "@permissionCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "permView": "See",
+  "permCreate": "Create",
+  "permEdit": "Change",
+  "permDelete": "Delete",
+  "permActivityView": "See activity and costs",
+  "permPlaygroundUse": "Use the playground",
+  "permProvidersManage": "Add and change",
+  "permModelsManage": "Turn models on or off",
+  "presetView": "Only look",
+  "presetKeys": "Manage API keys",
+  "presetFull": "Everything",
+  "inviteLabel": "Name",
+  "inviteLabelHint": "Who is this link for?",
+  "inviteExpiry": "Link works for",
+  "expiry24h": "24 hours",
+  "expiry7d": "7 days",
+  "expiry30d": "30 days",
+  "expiryNever": "Until revoked",
+  "inviteSingleUseLabel": "One person only",
+  "inviteSingleUseHint": "The link stops working once someone joins.",
+  "invitePermissionsLabel": "What they may do",
+  "createInviteLink": "Create link",
+  "inviteLinkTitle": "Invite link ready",
+  "inviteLinkBody": "Send this link to the person. It is shown only now; you can revoke it any time.",
+  "inviteUntitled": "Invite link",
+  "inviteSingleUse": "One person",
+  "inviteReusable": "Reusable · used {count}×",
+  "@inviteReusable": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteNoExpiry": "No expiry",
+  "inviteExpires": "Until {date}",
+  "@inviteExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteLinkField": "Invite link",
+  "inviteLinkFieldHint": "Paste the link you got",
+  "inviteCheck": "Check link",
+  "invitePreview": "Join {name}'s team?",
+  "@invitePreview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitePreviewHint": "You can then work in their space with these rights:",
+  "joinTeam": "Join team",
+  "spaceLabel": "Space",
+  "mySpace": "My space",
+  "spaceOf": "{name}'s space",
+  "@spaceOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "switchSpace": "Switch space",
+  "createdBy": "Created by {name}",
+  "@createdBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formerMember": "a former member",
+  "inTeamOf": "in {name}'s team",
+  "@inTeamOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamActivityTitle": "Team activity",
+  "teamActivityHint": "Invites, joins and changed rights across the server.",
+  "teamActivityEmpty": "Nothing has happened yet.",
+  "teamTabPeople": "Team",
+  "teamTabPool": "Pools",
+  "poolDescription": "Share free capacity with friends who run their own NeoRouter. Nobody hands out keys: each request runs on the server of whoever shares it.",
+  "poolEmptyTitle": "Not in a pool yet",
+  "poolEmptyMessage": "Start one and invite others, or join with a link someone sent you.",
+  "poolCreate": "Start a pool",
+  "poolJoin": "Join with a link",
+  "poolTrustNotice": "Requests through the pool run on a partner's server. NeoRouter keeps no content there and hides secrets first, but whoever runs that server could technically see what is sent. Only share with people you trust.",
+  "poolTosNotice": "Some providers do not allow sharing free access with others. Check their terms before you share a connection.",
+  "poolInvite": "Invite",
+  "poolInviteTitle": "Pool invite link",
+  "poolInviteBody": "Send this link, or the ready-made text below, to someone with their own NeoRouter. The link opens a page that takes them to their own NeoRouter to join. It works once and expires in 7 days.",
+  "poolStateOnline": "Online",
+  "poolStateOffline": "Not reachable",
+  "poolStateConnecting": "Connecting",
+  "poolStatePaused": "Paused",
+  "poolBalanceNew": "New",
+  "poolBalanceBalanced": "Balanced",
+  "poolBalanceGiving": "You give more",
+  "poolBalanceTaking": "You take more",
+  "poolPausePartner": "Pause this partner",
+  "poolResumePartner": "Resume this partner",
+  "poolRemoveMember": "Remove from pool",
+  "poolRemoveConfirm": "{name} loses access to the pool right away.",
+  "@poolRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "poolShareTitle": "What you share",
+  "poolShareHint": "Free models from the connections you pick; with ⋯ you choose for each one whether its subscription or paid models are shared too. Your own requests always come first.",
+  "classificationTitle": "Free or paid",
+  "classificationAuto": "Automatic",
+  "classificationFree": "All free",
+  "classificationPaid": "All paid",
+  "classificationHint": "Automatic uses what NeoRouter worked out for each model. Set it yourself if that is wrong; a choice on a single model still wins.",
+  "classificationFreeWarning": "Only if this connection never charges you: every model is then treated as free, including for keys that may only use free models.",
+  "poolActivityGiven": "What partners used of yours",
+  "poolActivityTaken": "What you used of partners",
+  "poolActivityGivenMetric": "Given",
+  "poolActivityTakenMetric": "Taken",
+  "poolActivityCost": "Cost to you",
+  "poolActivityCostCaption": "from paid models you share",
+  "poolActivityByPartner": "By partner",
+  "poolActivityEmptyTitle": "Nothing shared yet",
+  "poolActivityEmpty": "Once partners use your connections, or you theirs, it shows up here. Only counts are kept, never content.",
+  "poolRankingLine": "{requests} · {tokens} tokens",
+  "@poolRankingLine": {
+    "placeholders": {
+      "requests": {
+        "type": "String"
+      },
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "poolKindsMenu": "Choose what to share",
+  "poolKindsTitle": "What {name} shares",
+  "@poolKindsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "poolKindsHint": "Partners use free models first, then subscription, then paid ones.",
+  "poolKindFreeHint": "Never cost you anything.",
+  "poolKindPlanHint": "Use up your subscription’s limits. Many subscriptions do not allow sharing.",
+  "poolKindPaidBilled": "Billed to you per use.",
+  "poolKindPaidBalance": "Spend your prepaid balance.",
+  "poolKindNone": "This connection has none.",
+  "poolKindsApply": "Apply",
+  "poolPlanModels": "{count} subscription models",
+  "@poolPlanModels": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "poolPaidModels": "{count} paid models",
+  "@poolPaidModels": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "poolPlanConfirmTitle": "Share the subscription of {name}?",
+  "@poolPlanConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "poolPlanConfirmBody": "Partners in {pool} can then also use this subscription when no free model can serve them. That uses up your plan’s limits, and many subscriptions do not allow sharing. Your daily limits for partners still apply.",
+  "@poolPlanConfirmBody": {
+    "placeholders": {
+      "pool": {
+        "type": "String"
+      }
+    }
+  },
+  "poolPlanConfirm": "Share subscription",
+  "filterPool": "Pool",
+  "modelsPoolHint": "What your pool partners share with you. Only keys with pool access use these, and it costs you nothing.",
+  "poolViaPartner": "via {name}",
+  "@poolViaPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "poolPaidConfirmTitle": "Share paid models of {name}?",
+  "@poolPaidConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "poolPaidConfirmBilled": "Partners in {pool} can then use this connection’s paid models. That costs you real money, billed by the provider. Your daily limits for partners still apply.",
+  "@poolPaidConfirmBilled": {
+    "placeholders": {
+      "pool": {
+        "type": "String"
+      }
+    }
+  },
+  "poolPaidConfirmPrepaid": "Partners in {pool} can then use this connection’s paid models. That spends your prepaid balance. Your daily limits for partners still apply.",
+  "@poolPaidConfirmPrepaid": {
+    "placeholders": {
+      "pool": {
+        "type": "String"
+      }
+    }
+  },
+  "poolPaidConfirm": "Share paid models",
+  "poolShareNone": "None of your connections has free models yet.",
+  "poolFreeModels": "{count} free models",
+  "@poolFreeModels": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "poolLimitsTitle": "Share per partner",
+  "poolLimitsAutoHint": "Automatic and fair: every partner gets the same share; one who gives you more gets up to three times as much, one who only takes half. Of each connection you keep what you usually still need that day, judged from your last week; partners use the rest.",
+  "poolPartnerCaps": "Today: {requests} requests · {tokens} tokens · {concurrent} at once",
+  "@poolPartnerCaps": {
+    "placeholders": {
+      "requests": {
+        "type": "String"
+      },
+      "tokens": {
+        "type": "String"
+      },
+      "concurrent": {
+        "type": "String"
+      }
+    }
+  },
+  "poolLimitsNoPartners": "Limits show up here once someone joins.",
+  "poolLimitsAdvanced": "Fixed limits (advanced)",
+  "poolLimitsAdvancedHint": "Leave a field empty to keep it automatic. A value you set applies to every partner in this pool, whatever they give.",
+  "poolLimitAutomatic": "Automatic",
+  "poolLimitRequests": "Requests per day",
+  "poolLimitTokens": "Tokens per day",
+  "poolLimitConcurrent": "Requests at once",
+  "poolLimitReserve": "Kept for you (%)",
+  "poolLimitReserveHint": "Empty: as much as you usually still need today, from your last week. A number keeps that share of every allowance.",
+  "poolLeave": "Leave pool",
+  "poolClose": "Close pool",
+  "poolLeaveConfirm": "Leave {name}? Partners lose access to your connections at once, and you to theirs.",
+  "@poolLeaveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "poolCloseConfirm": "Close {name}? As its host, leaving ends the pool for everyone.",
+  "@poolCloseConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "poolCreateTitle": "Start a pool",
+  "poolNameLabel": "Pool name",
+  "poolSelfNameLabel": "Your name in the pool",
+  "poolSelfNameHint": "Partners see this name.",
+  "poolJoinTitle": "Join a pool",
+  "poolLinkLabel": "Invite link",
+  "poolCheckLink": "Check link",
+  "poolJoinPreview": "Join {name}?",
+  "@poolJoinPreview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "poolJoinMembers": "Hosted by {host} · {count} members",
+  "@poolJoinMembers": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "poolInfoTooltip": "About the pool",
+  "keyPoolLabel": "Use the pool",
+  "keyPoolHint": "Also uses partners' free models, mostly when yours are busy.",
+  "keyPoolChip": "Pool",
+  "settingsPoolTitle": "Pool",
+  "settingsKeepSensitive": "Keep very sensitive requests off the pool",
+  "settingsKeepSensitiveHint": "Requests with passwords, keys, card or ID numbers, or many people's personal data stay on your own connections. Clear cases are caught, not every secret.",
+  "homePoolPaused": "Paused for now: you neither use nor give.",
+  "keptPrivateTag": "Kept private",
+  "poolHostYou": "you host it",
+  "poolPartnersCount": "{count} partners · {online} online",
+  "@poolPartnersCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "online": {
+        "type": "String"
+      }
+    }
+  },
+  "poolNoPartnersShort": "No partners yet",
+  "poolTabSharing": "Sharing",
+  "poolTabSettings": "Settings",
+  "pickerSelected": "{selected} of {total} selected",
+  "@pickerSelected": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerAll": "All",
+  "pickerNone": "None",
+  "pickerSearch": "Find a connection",
+  "poolDiscard": "Discard",
+  "poolAgreeCreate": "Understood, start pool",
+  "poolAgreeJoin": "Understood, join",
+  "poolShareDialogTitle": "Share {name} in",
+  "@poolShareDialogTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "poolShareInPools": "Share in pools…",
+  "homePoolsTitle": "Pools",
+  "poolInviteText": "Hi! {host} is inviting you to the NeoRouter pool \"{pool}\", where our NeoRouters share AI capacity. Open this link and enter the address of your own NeoRouter: {link}\n(It works once and expires in 7 days.)",
+  "@poolInviteText": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "pool": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "poolInviteCopyText": "Copy invite text",
+  "poolInviteTextLanguage": "Language of the text",
+  "galleryFilterAll": "All",
+  "galleryFilterFree": "Free",
+  "galleryFilterPlans": "Subscriptions",
+  "galleryFilterPayg": "Pay as you go",
+  "galleryFilterTools": "Search & weather",
+  "galleryFilterOwn": "Local & custom",
+  "galleryCount": "{count} providers",
+  "@galleryCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryNoMatch": "No provider matches. A custom OpenAI-compatible endpoint works with almost any service.",
+  "costTagFree": "Free",
+  "costTagFreeModels": "Free models",
+  "costTagPlan": "Subscription",
+  "costTagPayg": "Pay as you go",
+  "costTagConnected": "Connected",
+  "costSummaryFree": "Free tier without a card",
+  "costSummaryFreeModels": "Some models are free",
+  "costSummaryPlan": "A subscription you already pay for",
+  "costSummaryPayg": "You pay for what you use",
+  "costChecked": "Checked {date}",
+  "@costChecked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "costSource": "Source",
+  "providerWebsite": "Website",
+  "providerGetKey": "Get a key",
+  "statSuccessRate": "Success rate",
+  "statCost": "Spent",
+  "statTokens": "Tokens",
+  "statFreeShare": "Served free",
+  "statLatency": "Avg. latency",
+  "statFallbacks": "With fallback",
+  "statInOut": "{input} in · {output} out",
+  "@statInOut": {
+    "placeholders": {
+      "input": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "poolAlreadyMember": "You are already in this pool.",
+  "poolLoadFailed": "Pools could not be loaded.",
+  "networkDescription": "Share free capacity with other NeoRouters, and let people help you manage this one.",
+  "statBalance": "Your balance",
+  "statModels": "Shared models",
+  "statOnlineValue": "{online} of {total}",
+  "@statOnlineValue": {
+    "placeholders": {
+      "online": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "statOnline": "Members online",
+  "balanceTheyTake": "Takes more",
+  "balanceTheyGive": "Gives more",
+  "panelEditSharing": "Change what you share",
+  "panelBalance": "Balance this week",
+  "panelRequests": "{count} requests",
+  "@panelRequests": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "panelTook": "Took today",
+  "panelGave": "Gave today",
+  "panelSharesPartner": "Shares {models} models with you, free for you, {percent} % of the models in this pool.",
+  "@panelSharesPartner": {
+    "placeholders": {
+      "models": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "panelSharesYou": "You share {connections} connections with {models} models, {percent} % of the models in this pool.",
+  "@panelSharesYou": {
+    "placeholders": {
+      "connections": {
+        "type": "String"
+      },
+      "models": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "memberCaptionPartner": "{models} models",
+  "@memberCaptionPartner": {
+    "placeholders": {
+      "models": {
+        "type": "String"
+      }
+    }
+  },
+  "memberCaptionYou": "{connections} conn. · {models} models",
+  "@memberCaptionYou": {
+    "placeholders": {
+      "connections": {
+        "type": "String"
+      },
+      "models": {
+        "type": "String"
+      }
+    }
+  },
+  "poolMemberYou": "{name} (you)",
+  "@poolMemberYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "legendRing": "ring: share of the shared models",
+  "legendOffline": "not reachable",
+  "legendTakes": "takes from the pool",
+  "legendGives": "gives to the pool",
+  "graphRequestsToday": "{count} requests today",
+  "@graphRequestsToday": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "graphShareUsed": "{used} of {total} requests used",
+  "@graphShareUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "graphFreeToday": "FREE TODAY",
+  "poolTabOverview": "Overview",
+  "poolViaHost": "Via the host",
+  "poolRelayDown": "Not connected to the host right now; it reconnects by itself.",
+  "poolRelayLabel": "Connect partners through me",
+  "poolRelayHint": "Members without a public address take part through your NeoRouter. Their requests pass through your internet connection, sealed end to end, so you cannot read them.",
+  "poolRelaySelfLabel": "How you take part",
+  "poolRelaySelfVia": "Through the host: your NeoRouter needs no public address. Requests pass through the host sealed, so the host cannot read them.",
+  "poolRelaySelfDirect": "Directly, at your NeoRouter’s own address.",
+  "poolLeaveHint": "Partners lose access to your connections at once, and you to theirs.",
+  "poolCloseHint": "Ends the pool for every partner.",
+  "teamEventInviteCreate": "{actor} created an invite link",
+  "@teamEventInviteCreate": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      }
+    }
+  },
+  "teamEventInviteRevoke": "{actor} revoked an invite link",
+  "@teamEventInviteRevoke": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      }
+    }
+  },
+  "teamEventJoin": "{actor} joined {subject}'s team",
+  "@teamEventJoin": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "teamEventPermissions": "{actor} changed what {subject} may do",
+  "@teamEventPermissions": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "teamEventRelease": "{actor} removed {subject} from the team",
+  "@teamEventRelease": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "teamEventLeave": "{actor} left {subject}'s team",
+  "@teamEventLeave": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "taskChat": "Small talk",
+  "taskCoding": "Coding",
+  "taskMath": "Math",
+  "taskReasoning": "Reasoning",
+  "taskWriting": "Writing",
+  "taskTranslation": "Translation",
+  "taskSummarization": "Summarizing",
+  "taskExtraction": "Extracting data",
+  "taskTerminal": "Terminal work",
+  "taskBrowser": "Browser and screen use",
+  "taskAgent": "Agent work with tools",
+  "taskVision": "Images",
+  "taskLongContext": "Long documents",
+  "taskKnowledge": "Knowledge question",
+  "taskGeneral": "General",
+  "taskEasy": "easy",
+  "taskMedium": "medium",
+  "taskHard": "hard",
+  "taskRecognised": "Recognised as {task} · {difficulty}",
+  "@taskRecognised": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      },
+      "difficulty": {
+        "type": "String"
+      }
+    }
+  },
+  "previewPromptLabel": "Try a prompt",
+  "previewPromptHint": "NeoRouter reads what a prompt asks for and how hard it is, then weighs each model's benchmarks and track record for that kind of task.",
+  "previewPromptTry": "Try",
+  "detailTask": "Task",
+  "homeCapacityTitle": "Around the clock",
+  "homeCapacityValue": "{count} tokens a day",
+  "@homeCapacityValue": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCapacityCaption": "What your free models could handle if used non-stop: about {hour} tokens an hour, from the usage limits of {providers} providers.",
+  "@homeCapacityCaption": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      },
+      "providers": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCapacityPerMinute": "Plus up to {count} tokens a minute from providers that only publish a per-minute limit.",
+  "@homeCapacityPerMinute": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCapacityUnknown": "{models} more free models publish no limit and are not counted.",
+  "@homeCapacityUnknown": {
+    "placeholders": {
+      "models": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCapacityObserved": "Actually used: {best} on your busiest free day, {average} on an average day (last 30 days).",
+  "@homeCapacityObserved": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      },
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCapacityNone": "None of your free models has a known daily limit yet, so there is no daily total.",
+  "keyLimitsTitle": "Limits",
+  "keyNoLimitHint": "Leave a field empty for no limit.",
+  "keyRateLimit": "Rate limit",
+  "keyRequestsPerMinute": "requests per minute",
+  "keyTokenLimit": "Token limit",
+  "keyTokensPer": "tokens per",
+  "keyTokenHint": "Counts the tokens used on free and subscription models. Once reached, the key waits until it resets.",
+  "keyTokenFallsBack": "Counts the tokens used on free and subscription models. Once reached, paid models take over within the budget.",
+  "tokensUsedOf": "{used} of {limit} tokens",
+  "@tokensUsedOf": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "styleKindsTitle": "Which models",
+  "styleKindsHint": "\"If needed\" models step in only when the preferred ones cannot answer.",
+  "styleKindPrefer": "Prefer",
+  "styleKindIfNeeded": "If needed",
+  "styleKindNever": "Never",
+  "stylePrioritiesTitle": "What matters most",
+  "stylePriorityQuality": "Quality",
+  "stylePriorityQualityHint": "Smarter, more capable answers",
+  "stylePrioritySpeed": "Speed",
+  "stylePrioritySpeedHint": "Answers start sooner and finish faster",
+  "stylePriorityReliability": "Reliability",
+  "stylePriorityReliabilityHint": "Models that rarely fail or time out",
+  "stylePriorityCost": "Saving money",
+  "stylePriorityCostHint": "Cheaper models, free ones first",
+  "styleLevel0": "Not important",
+  "styleLevel1": "A little",
+  "styleLevel2": "Important",
+  "styleLevel3": "Very important",
+  "styleMoreTitle": "Fine-tuning",
+  "styleQualityFloor": "Lowest quality allowed",
+  "styleQualityAny": "Any model",
+  "styleQualityDecent": "Decent and up",
+  "styleQualityGood": "Good and up",
+  "styleQualityTop": "Top models only",
+  "stylePriceCap": "Price limit for paid models",
+  "stylePriceAny": "Any price",
+  "stylePricePremium": "Up to premium models",
+  "stylePriceMid": "Mid-priced and below",
+  "stylePriceCheap": "Cheap models only",
+  "stylePriceVeryCheap": "Very cheap only",
+  "stylePriceDetail": "Answers cost at most {price} per 750,000 words",
+  "@stylePriceDetail": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "styleVariety": "Variety",
+  "styleVarietyLow": "Stick to the best model",
+  "styleVarietyMid": "Spread over a few good models",
+  "styleVarietyHigh": "Spread widely",
+  "styleAdaptive": "Stronger models for hard requests",
+  "styleAdaptiveHint": "Long, code-heavy or tool requests lean towards smarter models.",
+  "styleSkipProviders": "Leave out",
+  "styleSkipProvidersHint": "Connections this style never uses.",
+  "connectTitle": "Connect {name}?",
+  "@connectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectSubtitle": "{name} wants its own key for your NeoRouter. You choose what it may use and can disconnect it any time under API keys.",
+  "@connectSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectSendsTo": "The key goes to {host}",
+  "@connectSendsTo": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "connectInsecure": "This address is not encrypted. Only continue if it is your own device or network.",
+  "connectDeviceHint": "The app is waiting on another device and picks up the key by itself.",
+  "connectWantsToUse": "It says it will use",
+  "connectInSpace": "The key is created in {name}.",
+  "@connectInSpace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectApprove": "Connect",
+  "connectDeny": "Decline",
+  "connectCodeTitle": "Connect an app",
+  "connectCodeSubtitle": "Enter the code the app shows you.",
+  "connectCodeField": "Code",
+  "connectCodeContinue": "Continue",
+  "connectDoneTitle": "{name} is connected",
+  "@connectDoneTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectDoneBody": "You can go back to the app. To disconnect it later, revoke its key under API keys.",
+  "connectDeniedTitle": "Declined",
+  "connectDeniedBody": "{name} did not get a key.",
+  "@connectDeniedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectFailedTitle": "This connection did not work",
+  "connectOpenNeoRouter": "Open NeoRouter",
+  "connectNoPermission": "The team owner has not allowed you to create keys here. Switch to your own space to connect the app.",
+  "connectedAppsTitle": "Connected apps",
+  "connectedAppsHint": "Apps that signed in with NeoRouter. Revoke one to disconnect it.",
+  "connectedVia": "Connected · {host}",
+  "@connectedVia": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedApp": "Connected app",
+  "keyKindsTitle": "Kinds of models",
+  "keyKindsHint": "Switch off what this key should never use, e.g. text models for a voice app.",
+  "keyKindsNone": "Pick at least one kind.",
+  "pickModelAllKinds": "All kinds",
+  "liveNow": "Live",
+  "liveQuiet": "No traffic right now",
+  "liveWaiting": "Waiting for the first request",
+  "liveWaitingChip": "waiting for a free model",
+  "liveQueued": "{count} waiting for a free model",
+  "@liveQueued": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "liveLoading": "Loading…",
+  "liveLoadingTraffic": "loading your traffic…",
+  "liveOther": "Others",
+  "liveYourApp": "Your app",
+  "liveAddProvider": "Add a connection",
+  "liveListening": "listening",
+  "liveRouting": "routing",
+  "liveScoring": "scoring {count}",
+  "@liveScoring": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "liveInFlight": "{count} in flight",
+  "@liveInFlight": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "liveRequests": "{count} requests",
+  "@liveRequests": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "liveSummary": "Last {count}: {free}% free · {caught} rescued · {ms} ms avg",
+  "@liveSummary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      },
+      "caught": {
+        "type": "String"
+      },
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "liveLegendRequest": "request",
+  "liveLegendAnswer": "answer",
+  "liveLegendFailure": "failed attempt",
+  "liveMore": "Details",
+  "homeTokens": "Tokens",
+  "homeTokensCaption": "{count} requests",
+  "@homeTokensCaption": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "activityAllKeys": "All API keys",
+  "activityKeysCount": "{count} keys",
+  "@activityKeysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "activityRevoked": "revoked",
+  "providerAccountsCount": "{count} accounts",
+  "@providerAccountsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "providerAccountsWorking": "{count} working",
+  "@providerAccountsWorking": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "providerAccountsProblems": "{count} need attention",
+  "@providerAccountsProblems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "providerShowAccounts": "Show accounts",
+  "providerHideAccounts": "Hide accounts",
+  "pgMode": "Mode",
+  "pgGroupText": "Text",
+  "pgGroupCreate": "Create",
+  "pgGroupListen": "Listen",
+  "pgGroupLookup": "Look up",
+  "pgGroupOther": "More",
+  "pgGroupServices": "Services",
+  "capEmail": "Email",
+  "capEmailHint": "Read, search and send email from your mailboxes, exactly as the chosen key may.",
+  "pgMailNoAccessTitle": "This key can't use email yet",
+  "pgMailNoAccessBody": "Allow it to use a mailbox under Email access in the key's settings, then try it here.",
+  "pgMailNoMailboxTitle": "No mailbox for this key",
+  "pgMailNoMailboxBody": "Connect a mailbox, then allow this key to use it.",
+  "pgMailKeySettings": "Key settings",
+  "pgMailAsKey": "As key",
+  "pgMailCompose": "Write",
+  "pgMailSearchHint": "Search mail",
+  "pgMailUnreadOnly": "Unread",
+  "pgMailEmptyFolder": "Nothing here.",
+  "pgMailNoResults": "No email matches your search.",
+  "pgMailPickMessage": "Choose an email to read it.",
+  "pgMailLoadMore": "Show more",
+  "pgMailNoSubject": "(no subject)",
+  "pgMailTo": "To",
+  "pgMailCc": "Cc",
+  "pgMailSubject": "Subject",
+  "pgMailBody": "Message",
+  "pgMailSend": "Send",
+  "pgMailSent": "Sent.",
+  "pgMailDiscard": "Discard",
+  "pgMailReply": "Reply",
+  "pgMailReplyAll": "Reply all",
+  "pgMailReplyTo": "Reply to {name}",
+  "@pgMailReplyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pgMailMarkRead": "Mark as read",
+  "pgMailMarkUnread": "Mark as unread",
+  "pgMailFlag": "Flag",
+  "pgMailUnflag": "Remove flag",
+  "pgMailDelete": "Move to trash",
+  "pgMailDeleted": "Moved to trash.",
+  "pgMailBack": "Back to the list",
+  "pgMailToHint": "name@example.com, several separated by commas",
+  "pgMailNeedRecipient": "Add at least one recipient.",
+  "pgMailNeedBody": "Write a message first.",
+  "pgMailTruncated": "This email is long; only its beginning is shown.",
+  "pgMailAttachments": "{count} attachments",
+  "@pgMailAttachments": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pgMailToday": "Today",
+  "pickModel": "Choose a model",
+  "mascotIdle": "Ready for requests",
+  "mascotAsleep": "Resting: no requests for a while",
+  "mascotWorking": "Routing {count} requests",
+  "@mascotWorking": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mascotStressed": "Very busy: {count} requests at once",
+  "@mascotStressed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "presetsTitle": "Presets",
+  "presetSave": "Save as preset",
+  "presetName": "Preset name",
+  "presetNameHint": "e.g. Smart models",
+  "presetDelete": "Delete preset \"{name}\"?",
+  "@presetDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presetApplyHint": "Tap to add, long-press to delete",
+  "modelsAny": "Any model. Choose some to limit this to them.",
+  "modelsClear": "Clear",
+  "pickModels": "Choose models",
+  "pickModelNone": "No model matches.",
+  "pickModelsCount": "{count} chosen",
+  "@pickModelsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pickModelContext": "{tokens} context",
+  "@pickModelContext": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "pickModelReasoning": "Thinks before answering",
+  "done": "Done",
+  "privacyModelTitle": "AI privacy filter",
+  "privacyModelHint": "OpenAI's open privacy filter runs on this server and finds names, addresses, account numbers and more that rules miss. No provider sees the text. Turning it on downloads about 1 GB once; it loads when used and frees its memory (about 2 GB) after 15 minutes without requests.",
+  "privacyModelEnable": "Let users turn on the AI privacy filter",
+  "privacyModelOff": "Off. Users can't use AI detection.",
+  "privacyModelDownloading": "Downloading … {percent} %",
+  "@privacyModelDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyModelLoading": "Loading …",
+  "privacyModelReady": "Ready and loaded.",
+  "privacyModelIdle": "Ready. Loads when the next message needs it.",
+  "privacyModelError": "Couldn't load: {error}",
+  "@privacyModelError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pgVoiceLoading": "Loading voices…",
+  "pgSetUp": "Set up",
+  "pgNotSetUpTitle": "{kind} isn't set up yet",
+  "@pgNotSetUpTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "pgConnectOpenMeteo": "Connect Open-Meteo",
+  "pgConnectOpenMeteoHint": "Free and no key needed. It takes a second.",
+  "pgOtherProviders": "Other weather services",
+  "pgNoFreeModels": "You have no free model for this, so Free only finds nothing here.",
+  "pgNoFreeModelsLocked": "You have no free model for this, and this key only allows free models.",
+  "pgAllowPaid": "Allow paid models",
+  "pgUseAuto": "Use auto",
+  "pgProblemNoFreeTitle": "No free model could take this",
+  "pgProblemNoFreeBody": "Your free models for this are busy, past their limits or missing. Allow paid models, or try again in a minute.",
+  "pgProblemNoFreeBodyLocked": "This key only allows free models, and none could take this right now. Connect a free provider for it, or use a key that may use paid models.",
+  "pgProblemNoModelTitle": "No model can take this right now",
+  "pgProblemFailedTitle": "Every model that tried failed",
+  "pgProblemNotAllowedTitle": "This key can't use that model",
+  "pgProblemLimitTitle": "This key reached a limit",
+  "pgProblemTitle": "That didn't work",
+  "pgCheckTopic": "Off-topic",
+  "pgTopicPolicy": "Allowed topics",
+  "pgTopicPolicyHint": "e.g. Only questions about our product and orders.",
+  "pgDecide": "Decide",
+  "pgDecideHint": "Describe a situation, ask a question and list the options. A System One model picks one in a split second and says how sure it is.",
+  "pgDecideRun": "Decide",
+  "pgYes": "Yes",
+  "pgNo": "No",
+  "pgDecideQuestion": "Question",
+  "pgDecideQuestionHint": "e.g. What does the customer want?",
+  "pgDecideOptions": "Options, one per line",
+  "pgDecideOptionsHint": "Leave empty for a yes-or-no question.",
+  "categoryWeather": "Weather",
+  "capWeather": "Weather",
+  "capWeatherHint": "Current weather and forecasts for any place, from the weather services you connect.",
+  "unitCall": "per call",
+  "pgWeatherHint": "Look up the weather for a place name or coordinates such as 52.52, 13.41. The answer has the same shape whichever service replies.",
+  "pgWeatherRun": "Get weather",
+  "pgWeatherMetric": "°C, km/h",
+  "pgWeatherImperial": "°F, mph",
+  "pgWeatherHourly": "Next hours",
+  "pgWeatherNow": "Feels like {feels} · humidity {humidity}% · wind {wind}",
+  "@pgWeatherNow": {
+    "placeholders": {
+      "feels": {
+        "type": "String"
+      },
+      "humidity": {
+        "type": "String"
+      },
+      "wind": {
+        "type": "String"
+      }
+    }
+  },
+  "priorityTitle": "Priority",
+  "priorityMenuHeading": "When your models are busy",
+  "priorityHigh": "High",
+  "priorityNormal": "Normal",
+  "priorityLow": "Low",
+  "priorityHighHint": "Goes first.",
+  "priorityNormalHint": "Takes its turn. The default.",
+  "priorityLowHint": "Lets the others go first.",
+  "priorityHighLabel": "High priority",
+  "priorityNormalLabel": "Normal priority",
+  "priorityLowLabel": "Low priority",
+  "lmTab": "Local models",
+  "lmIntro": "Run AI models on this server. NeoRouter shows what fits, downloads it, keeps it running and fixes problems by itself.",
+  "lmThisServer": "This server",
+  "lmProcessor": "Processor",
+  "lmProcessorValue": "{name} · {cores} cores",
+  "@lmProcessorValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "cores": {
+        "type": "String"
+      }
+    }
+  },
+  "lmMemory": "Memory",
+  "lmMemoryModels": "Local models: {size}",
+  "@lmMemoryModels": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "lmMemoryOthers": "Everything else: about {size} on average",
+  "@lmMemoryOthers": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "lmMemoryMeasuring": "Everything else: still measuring",
+  "lmMemoryFree": "Free for models: {size}",
+  "@lmMemoryFree": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "lmMemoryLimited": "Limited by the container.",
+  "lmGraphics": "Graphics",
+  "lmGraphicsValue": "{name} · {memory} usable",
+  "@lmGraphicsValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "memory": {
+        "type": "String"
+      }
+    }
+  },
+  "lmNoGraphics": "None found. Models run on the processor.",
+  "lmDisk": "Free disk space",
+  "lmTextUnsupported": "Text, safety and embedding models need macOS or Linux. Speech and transcription models work here.",
+  "lmInstalledTitle": "Your models",
+  "lmInstalledEmpty": "No models yet. Pick one below: NeoRouter downloads it and starts it for you.",
+  "lmRunning": "Running",
+  "lmRunningGpu": "Running on the graphics card",
+  "lmRunningCpu": "Running on the processor",
+  "lmStarting": "Starting …",
+  "lmRestarting": "Restarting after a problem …",
+  "lmStopped": "Stopped",
+  "lmPreparing": "Getting ready …",
+  "lmDownloading": "Downloading · {done} of {total}",
+  "@lmDownloading": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "lmGettingEngine": "Setting up the engine · {done} of {total}",
+  "@lmGettingEngine": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "lmChecking": "Checking the files …",
+  "lmDownloadFailed": "Download stopped. {reason}",
+  "@lmDownloadFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "lmFailed": "Stopped. {reason}",
+  "@lmFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "lmProblemMemory": "Not enough free memory: stop another model first.",
+  "lmProblemDisk": "Not enough free disk space.",
+  "lmProblemCrashed": "It kept stopping unexpectedly. Repair checks its files and starts it again.",
+  "lmProblemNotAnswering": "It stopped answering. Repair checks its files and starts it again.",
+  "lmProblemStart": "It would not start. Repair checks its files and starts it again.",
+  "lmProblemDownload": "Check the internet connection and try again.",
+  "lmRepair": "Repair",
+  "lmRemove": "Remove",
+  "lmCancelDownload": "Cancel download",
+  "lmRemoveTitle": "Remove {name}?",
+  "@lmRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lmRemoveConfirm": "Its files are deleted from this server. You can install it again any time.",
+  "lmAccessTitle": "Who can use them",
+  "lmAccessEveryone": "Everyone on this server",
+  "lmAccessHint": "Off: only admins. On: every user can add \"NeoRouter Local\" under Connections. All requests share this machine.",
+  "lmAddTitle": "Add a model",
+  "lmAddHint": "Picked for this server. The size is the download; memory is what the model needs while it runs.",
+  "lmKindAll": "All",
+  "lmKindChat": "Text",
+  "lmKindModeration": "Safety",
+  "lmKindEmbedding": "Embeddings",
+  "lmKindTranscription": "Transcription",
+  "lmKindSpeech": "Speech",
+  "lmRatingGreat": "Runs great",
+  "lmRatingGood": "Runs well",
+  "lmRatingSlow": "Runs, but slowly",
+  "lmRatingTight": "Tight on memory",
+  "lmRatingTooBig": "Needs more memory",
+  "lmRatingUnsupported": "Not on this system",
+  "lmSizes": "{download} · needs {memory} memory",
+  "@lmSizes": {
+    "placeholders": {
+      "download": {
+        "type": "String"
+      },
+      "memory": {
+        "type": "String"
+      }
+    }
+  },
+  "lmSizesMeasured": "{download} · used {memory} here",
+  "@lmSizesMeasured": {
+    "placeholders": {
+      "download": {
+        "type": "String"
+      },
+      "memory": {
+        "type": "String"
+      }
+    }
+  },
+  "lmTightHint": "Fits this server, but other programs here usually use so much memory that it may not start.",
+  "lmRecommended": "Recommended",
+  "lmReadsImages": "Reads images",
+  "lmManyLanguages": "Many languages",
+  "lmInstall": "Install",
+  "lmInstalled": "Installed",
+  "lmNoDisk": "Not enough disk space",
+  "lmInstallTitle": "Install {name}?",
+  "@lmInstallTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lmInstallConfirm": "NeoRouter downloads about {size} and starts the model when it is ready. You can keep working in the meantime.",
+  "@lmInstallConfirm": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "lmShowTooBig": "Show {count} more that need a bigger server",
+  "@lmShowTooBig": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lmHideTooBig": "Hide models that do not fit",
+  "lmTurnOff": "Turn off",
+  "lmLeftSeconds": "less than a minute left",
+  "lmLeftMinutes": "about {count} min left",
+  "@lmLeftMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lmLeftHours": "about {hours} h {minutes} min left",
+  "@lmLeftHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "lmStarterTitle": "Quick start",
+  "lmStarterHint": "{models}, chosen for this server. Downloads {size} and starts by itself.",
+  "@lmStarterHint": {
+    "placeholders": {
+      "models": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "lmStarterInstall": "Install all",
+  "lmDetails": "Details",
+  "lmLess": "Less",
+  "lmLanguages": "Languages",
+  "lmLicense": "License",
+  "lmErrTooBig": "This server does not have enough memory for this model.",
+  "lmErrNoDisk": "There is not enough free disk space for this model.",
+  "lmErrUnsupported": "This system cannot run this model.",
+  "lmErrInstalled": "This model is already installed.",
+  "lmErrNoStarter": "No starter set fits this server.",
+  "lmNothingFits": "Nothing of this kind fits this server.",
+  "routingGroups": "Routing groups",
+  "createRoutingGroup": "Create group",
+  "routingGroupName": "Name",
+  "routingGroupAccounts": "Connections",
+  "routingGroupFallback": "Fallback group",
+  "routingGroupNoKeyDefault": "None: the key routes normally",
+  "routingGroupDefault": "Default routing group",
+  "navGroups": "Routing groups",
+  "routingGroupsDescription": "Use one model name across your subscriptions.",
+  "routingGroupOptionHelp": "About {option}",
+  "@routingGroupOptionHelp": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "routingGroupFallbackHelp": "Choose a backup group. If none of the models in this group can take a request, NeoRouter can try the backup group.",
+  "routingGroupOutsideHelp": "Turn this on to let NeoRouter try connections outside your selected groups when it has run out of options. Your key’s permissions and spending settings still apply.",
+  "routingGroupsHelpSwitch": "For example, choose two subscriptions and pick one under “Use first”. NeoRouter can use the other if the first is busy or has reached its limit.",
+  "routingGroupsHelpSubagents": "Choose “Same group” to share these connections, or pick another group for your app’s helpers. Your app needs to send subagent requests separately. See “Use in app” after saving.",
+  "routingGroupsEmptyTitle": "No routing groups yet",
+  "routingGroupUsesStyle": "Style: {name}",
+  "@routingGroupUsesStyle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routingGroupAtLeast": "At least {percent} % intelligence",
+  "@routingGroupAtLeast": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "routingGroupFallsBackTo": "Then {name}",
+  "@routingGroupFallsBackTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routingGroupPlanUsed": "{percent} % used",
+  "@routingGroupPlanUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "routingGroupAccountsHint": "Choose the subscriptions and connections this group can use.",
+  "routingGroupOtherAccounts": "Other accounts",
+  "routingGroupSearchAccounts": "Search accounts",
+  "routingGroupNoAccounts": "No matching accounts.",
+  "routingGroupModelsTitle": "Models",
+  "routingGroupModelsHint": "Single models from any account. A pattern with * takes several, e.g. groq/*.",
+  "routingGroupPickModels": "Choose models",
+  "routingGroupPatternHint": "or type a pattern, e.g. groq/*",
+  "routingGroupAddPattern": "Add pattern",
+  "routingGroupOptions": "Options",
+  "routingGroupOptionsHint": "How the group picks among its models, and where requests go when it is full.",
+  "routingGroupMinimumTitle": "Minimum intelligence",
+  "routingGroupMinimumOff": "Any model in the group may answer.",
+  "routingGroupStyle": "Routing style",
+  "routingGroupStyleHint": "What counts most when the group picks a model.",
+  "routingGroupStyleKey": "The key's own style",
+  "routingGroupFallbackHint": "Used when every model in this group is busy or failing.",
+  "routingGroupNoFallback": "None: wait, then any model",
+  "routingGroupsEmpty": "No groups yet. A group sends one kind of work, such as an agent's helpers, to the plans you choose.",
+  "routingGroupNameHint": "Lowercase letters, digits, - and _. Cannot be changed later.",
+  "routingGroupNameInvalid": "Use lowercase letters, digits, - and _ only, starting with a letter or digit.",
+  "routingGroupMembersMissing": "Choose at least one account or model pattern.",
+  "routingGroupDeleteTitle": "Delete this group?",
+  "routingGroupDeleteMessage": "Keys and apps that use pool:{name} will route normally again.",
+  "@routingGroupDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routingGroupPrefer": "Use first",
+  "routingGroupPreferHint": "Switches when this connection can’t take a request.",
+  "routingGroupAutomatic": "Automatic",
+  "routingGroupMore": "More options",
+  "routingGroupSubagents": "Subagent requests",
+  "routingGroupSameGroup": "Same group",
+  "routingGroupSubagentHint": "App setup required for separate routing.",
+  "routingGroupCreateSubagent": "Create subagent group",
+  "routingGroupAllowOutside": "Try other connections as a last resort",
+  "routingGroupAllowMetered": "Allow per-use charges",
+  "routingGroupMeteredHint": "Includes connections set up to charge after an allowance runs out.",
+  "routingGroupUseInApp": "Use in app",
+  "routingGroupAppModel": "Enter this as the model in your app.",
+  "routingGroupAppSubagent": "If your app has a separate subagent model, use this:",
+  "routingGroupAppSubagentHeader": "To keep one model name, send X-NeoRouter-Workload: subagent on child requests.",
+  "routingGroupPreviewSubagent": "Preview a subagent request",
+  "routingGroupPreviewHint": "Uses current limits with a sample request. No provider call.",
+  "routingGroupPreview": "Preview route",
+  "routingGroupPreviewUnavailable": "No model can take this request right now.",
+  "routingGroupPreviewModel": "Would use {model}",
+  "@routingGroupPreviewModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "routingGroupPrefers": "Prefers {name}",
+  "@routingGroupPrefers": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routingGroupUsesSubagent": "Subagents use {name}",
+  "@routingGroupUsesSubagent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routingGroupReasonSame": "Kept the conversation on the same model and connection.",
+  "routingGroupReasonPreferred": "Used the preferred connection.",
+  "routingGroupReasonBusy": "The preferred connection was busy.",
+  "routingGroupReasonAllowance": "The preferred connection reached a limit.",
+  "routingGroupReasonUnavailable": "The preferred connection couldn’t take this request.",
+  "cachedInputTokens": "Cached input tokens",
+  "cacheHitRate": "Cache hit rate",
+  "planUsageUnknown": "Plan usage unknown",
+  "planUsage": "Plan usage",
+  "flatRateBilling": "Flat rate / concurrency slots",
+  "flatRateHint": "A paid subscription with no incremental charge. Fill available slots before using other sources.",
+  "slotPlan": "Subscription plan",
+  "slotOverflowPolicy": "When slots are busy",
+  "slotOverflowAuto": "Automatic: overflow to a comparable free source, otherwise wait",
+  "slotOverflowNow": "Overflow immediately",
+  "slotOverflowQueue": "Wait for a slot first",
+  "slotMaxWait": "Maximum slot wait (seconds)",
+  "slotCurrent": "Busy slots now",
+  "slotAverage": "Average busy slots",
+  "slotPeak": "Peak busy slots",
+  "slotIdle": "Idle capacity",
+  "slotObserved": "Observed slot usage over the last 24 hours",
+  "allowancePace": "Allowance pace (above 1 means ahead of schedule)",
+  "keyExpiryTitle": "Expiration",
+  "keyExpiryHint": "This key stops accepting new requests at the selected time. Times are shown in your local time zone.",
+  "keyExpiryNever": "No expiration",
+  "keyExpiryDays": "{days} days from now",
+  "@keyExpiryDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "keyExpiryCustom": "Custom date and time",
+  "keyExpiryChange": "Change date and time",
+  "keyExpiryAt": "Expires {date}",
+  "@keyExpiryAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "keyExpiredAt": "Expired {date}",
+  "@keyExpiredAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "keyExpired": "Expired",
+  "keyExpiringSoon": "Expires soon",
+  "keyExpiryInvalid": "Choose a date and time in the future.",
+  "keyExpiryRenewHint": "Choose a future expiry or no expiration to use this key again. Its secret stays the same.",
+  "keyExpiryRenewSave": "Saving this change reactivates the existing key.",
+  "expiredKeys": "Expired keys ({count})",
+  "@expiredKeys": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "keyRenewEdit": "Renew / edit",
+  "noActiveKeysTitle": "No active API keys",
+  "noActiveKeysHint": "Create a key or renew an expired key below.",
+  "proxyChooseFile": "Load text or CSV file",
+  "proxyFileError": "Choose a UTF-8 text file smaller than 1 MB.",
+  "proxyDeleteConfirm": "Delete {endpoint}? Import it again to restore it.",
+  "@proxyDeleteConfirm": {
+    "placeholders": {
+      "endpoint": {
+        "type": "String"
+      }
+    }
+  },
+  "proxyActivity": "Active requests: {active} · assigned: {served}",
+  "@proxyActivity": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "served": {
+        "type": "String"
+      }
+    }
+  },
+  "proxyPrevious": "Previous proxies",
+  "proxyNext": "Next proxies",
+  "proxyPage": "{page} / {pages} · {count} proxies",
+  "@proxyPage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proxyTitle": "Outbound proxies",
+  "proxyHint": "Optional proxy rotation for public provider HTTP requests, including streams. Local/private destinations and relayed or WebSocket traffic keep their existing transport. Credentials are encrypted and never shown back.",
+  "proxyEnable": "Use outbound proxies",
+  "proxyDirect": "Allow direct fallback",
+  "proxyDirectHint": "If proxies cannot connect, requests may use your server’s direct connection. Turn off to require a proxy for public provider HTTP requests.",
+  "proxyImport": "Import proxies",
+  "proxyFormats": "Paste one proxy per line: scheme://user:password@host:port, user:password@host:port, host:port, or host:port:user:password. CSV/tab-separated host, port, user, password also works. Use URL-encoding for special characters in URL credentials. Duplicate entries are skipped.",
+  "proxyProtocol": "Default protocol for entries without a scheme",
+  "proxyPaste": "Proxy list",
+  "proxyImportResult": "Added {added}; duplicates {duplicates}; invalid lines: {lines} (kept below for correction)",
+  "@proxyImportResult": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      },
+      "duplicates": {
+        "type": "String"
+      },
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "proxyList": "Configured proxies",
+  "proxyTestUrl": "Public test URL",
+  "proxyTestHint": "Tests send a GET without provider credentials. Any origin HTTP response proves connectivity.",
+  "proxyEmpty": "No proxies configured. Import a list to get started.",
+  "proxyCooling": "Cooling down after a connection failure",
+  "proxyUnmeasured": "Not measured yet",
+  "proxyLatency": "Measured latency: {ms} ms",
+  "@proxyLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "proxyTest": "Test connection",
+  "proxyTestOk": "Proxy connection succeeded.",
+  "proxyTestFailed": "Proxy connection failed; it is cooling down.",
+  "navMail": "Email",
+  "permMailManage": "Add and change",
+  "mailTitle": "Email",
+  "mailDescription": "Connect your mailboxes so your API keys can read, send and sort mail. Each key only reaches the mailboxes you allow.",
+  "mailAdd": "Add mailbox",
+  "mailEmptyTitle": "No mailboxes yet",
+  "mailEmptyMessage": "Add a mailbox with its address and an app password. Gmail, Outlook, iCloud and others are set up for you.",
+  "mailKeysHint": "Keys can't use a mailbox until you allow it under Email access in the key's settings.",
+  "mailOpenKeys": "Open API keys",
+  "mailTest": "Test connection",
+  "mailTestOk": "Receiving and sending both work.",
+  "mailRemove": "Remove mailbox",
+  "mailRemoveConfirm": "Remove {email}? Keys that use it lose access. Nothing in the mailbox itself is deleted.",
+  "@mailRemoveConfirm": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "mailTestReceiveFailed": "Receiving failed: {error}",
+  "@mailTestReceiveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "mailTestSendFailed": "Sending failed: {error}",
+  "@mailTestSendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "mailStatusOk": "Connected",
+  "mailStatusFailing": "Not working",
+  "mailStatusUnchecked": "Not checked yet",
+  "mailEmailInvalid": "Enter the mailbox's email address.",
+  "mailPasswordRequired": "Enter the password or app password.",
+  "mailServersRequired": "Enter the incoming and outgoing servers under Advanced.",
+  "mailAdded": "{email} was added.",
+  "@mailAdded": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "mailFormSubtitle": "IMAP for reading, SMTP for sending.",
+  "mailEmail": "Email address",
+  "mailProvider": "Provider",
+  "mailProviderOther": "Other (enter servers)",
+  "mailPassword": "Password",
+  "mailPasswordKeep": "Password (leave empty to keep it)",
+  "mailAppPasswordHint": "{provider} needs an app password, not your normal one.",
+  "@mailAppPasswordHint": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAppPasswordLink": "How to get one",
+  "mailDisplayName": "Your name",
+  "mailDisplayNameHint": "Shown to people you send mail to.",
+  "mailName": "Name in NeoRouter",
+  "mailIncoming": "Incoming mail (IMAP)",
+  "mailOutgoing": "Outgoing mail (SMTP)",
+  "mailUsername": "Username",
+  "mailSmtpUsername": "Username for sending",
+  "mailSmtpUsernameHint": "Only if it differs from the one above.",
+  "mailFoldersHint": "Folders are found on their own. Set them only if the wrong ones are used.",
+  "mailSentFolder": "Sent",
+  "mailDraftsFolder": "Drafts",
+  "mailTrashFolder": "Trash",
+  "mailServer": "Server",
+  "mailPort": "Port",
+  "mailSecurity": "Security",
+  "mailSecurityTls": "SSL/TLS",
+  "mailSecurityStartTls": "STARTTLS",
+  "mailSecurityNone": "None",
+  "mailReceiving": "Receiving",
+  "mailSending": "Sending",
+  "mailTestHalfOk": "{part} works.",
+  "@mailTestHalfOk": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "mailTestHalfFailed": "{part} failed: {error}",
+  "@mailTestHalfFailed": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "mailPermRead": "Read",
+  "mailPermSend": "Send",
+  "mailPermOrganize": "Organize",
+  "mailPermDelete": "Delete",
+  "mailKeySection": "Email access",
+  "mailKeyNone": "None",
+  "mailKeyAll": "All mailboxes",
+  "mailKeySome": "Only some",
+  "mailKeyNoneHint": "This key can't reach any mailbox.",
+  "mailKeyPermissionsHint": "Read lists, searches and opens mail. Send sends and replies. Organize marks, moves and saves drafts. Delete moves mail to Trash or removes it.",
+  "mailKeyNoMailboxes": "Add a mailbox under Email to let keys read and send mail.",
+  "privacyScore": "Privacy score",
+  "privacyUnknown": "Unknown",
+  "privacyBreakdownTitle": "Privacy classification",
+  "privacyGateLocal": "Runs locally",
+  "privacyGateTraining": "Training on prompts",
+  "privacyGateNoTraining": "Does not train",
+  "privacyGateMayTrain": "May train on prompts",
+  "privacyGateRetention": "Data retention",
+  "privacyRetentionZero": "Zero data retention (ZDR)",
+  "privacyRetentionSafety": "Safety retention only (abuse)",
+  "privacyRetentionBounded": "Bounded retention",
+  "privacyRetentionDays": "Retained up to {days} days",
+  "@privacyRetentionDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRetentionUnknown": "Unknown retention period",
+  "privacyGateRoute": "Routing path",
+  "privacyRouteDirect": "Direct to provider",
+  "privacyRouteIntermediary": "Via aggregator or relay",
+  "privacyGateCompliance": "Compliance",
+  "privacyGateSource": "Source",
+  "privacySourceLocal": "Local runtime",
+  "privacySourceManual": "Manual model override",
+  "privacySourceAccountOverride": "Provider setting",
+  "privacySourceOpenRouterZdr": "OpenRouter ZDR API",
+  "privacySourceProviderPolicy": "Provider policy",
+  "privacySourcePool": "Pool partner",
+  "privacySourceUnknown": "Unverified",
+  "privacyModelLabel": "Privacy model",
+  "privacyModelAuto": "Auto (provider default)",
+  "privacyModelLocal": "Local / Self-hosted (10/10)",
+  "privacyModelZdr": "Zero Data Retention (8–9/10)",
+  "privacyModelBounded": "No training, bounded retention (5–6/10)",
+  "privacyModelNoTraining": "No training, unknown retention (3–4/10)",
+  "privacyModelTrains": "May train on prompts (0/10)",
+  "privacyModelUnknown": "Unknown / Unverified (—)",
+  "privacyScoreOverride": "Privacy score override (0–10)",
+  "keyMinPrivacyTitle": "Minimum privacy score",
+  "keyMinPrivacyAny": "Any (no minimum)",
+  "keyMinPrivacyBadge": "Privacy ≥ {score}/10",
+  "@keyMinPrivacyBadge": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonBelowMinPrivacy": "Below key minimum privacy score",
+  "privacyViewPolicy": "View privacy policy",
+  "privacyTapForDetails": "Tap for breakdown",
+  "privacyModelCustomHint": "Custom endpoints default to Unknown (0/10) until you pick their privacy model.",
+  "keyMinPrivacyHintBasic": "Blocks models that train on prompts or have an unknown policy.",
+  "keyMinPrivacyHintNoTrain": "Blocks training/unknown models and enforces OpenRouter no-data-collection.",
+  "keyMinPrivacyHintZdr": "Requires Zero Data Retention (ZDR) or equivalent. Enforces OpenRouter ZDR.",
+  "keyMinPrivacyHintLocal": "Allows only local / self-hosted models (10/10).",
+  "privacyPerModel": "Per model",
+  "privacySourceProviderApi": "Provider API",
+  "privacySourcePerModel": "Varies per model",
+  "privacyLabelShort": "Privacy"
+}
